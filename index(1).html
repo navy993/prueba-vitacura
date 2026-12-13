@@ -1,0 +1,2631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>Evaluación Entrenador Carl's Jr. — En Vivo</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #191c24;
+      --card-2: #222633;
+      --card-3: #14171f;
+      --gold: #f5b700;
+      --gold-soft: rgba(245, 183, 0, 0.14);
+      --gold-border: rgba(245, 183, 0, 0.5);
+      --blue: #4ea8ff;
+      --blue-soft: rgba(78, 168, 255, 0.14);
+      --blue-border: rgba(78, 168, 255, 0.45);
+      --text: #f4f6fa;
+      --muted: #a4adbc;
+      --green: #16c784;
+      --green-soft: rgba(22, 199, 132, 0.16);
+      --red: #ff4d4f;
+      --red-soft: rgba(255, 77, 79, 0.16);
+      --border: #2c3140;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      touch-action: manipulation;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px 12px 48px;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+      transition: max-width 0.2s ease;
+    }
+
+    .app.wide-mode {
+      max-width: 980px;
+    }
+
+    .js-warning {
+      background: #3b1318;
+      border: 2px solid #ff4d4f;
+      color: #ffd6d7;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    .js-warning strong {
+      color: #ffffff;
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .star-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffd000, #f59e0b);
+      color: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(245, 183, 0, 0.3);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pill.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold-border);
+      color: var(--gold);
+    }
+
+    .pill.blue {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    .pill.green {
+      background: var(--green-soft);
+      border-color: rgba(22, 199, 132, 0.5);
+      color: #7ee8be;
+    }
+
+    .pill.red {
+      background: var(--red-soft);
+      border-color: rgba(255, 77, 79, 0.5);
+      color: #ff9b9d;
+    }
+
+    .pill.warn {
+      background: rgba(255, 159, 28, 0.16);
+      border-color: rgba(255, 159, 28, 0.45);
+      color: #ffbe5c;
+    }
+
+    .panel-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .panel-nav-btn:active {
+      transform: scale(0.97);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block;
+      box-shadow: 0 0 0 0 rgba(22, 199, 132, 0.7);
+      animation: pulseDot 1.6s infinite;
+    }
+
+    .live-dot.offline {
+      background: var(--red);
+      animation: none;
+    }
+
+    .live-dot.connecting {
+      background: var(--gold);
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(22, 199, 132, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(22, 199, 132, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(22, 199, 132, 0); }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.32rem;
+      line-height: 1.25;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .alert-box {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      margin: 12px 0 14px;
+      font-size: 0.89rem;
+      color: #ffe38f;
+    }
+
+    .alert-box strong {
+      color: var(--gold);
+    }
+
+    .error-banner {
+      background: var(--red-soft);
+      border: 1.5px solid rgba(255, 77, 79, 0.55);
+      color: #ffd0d1;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"], input[type="password"], input[type="search"], select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 14px;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: linear-gradient(45deg, transparent 50%, #f5b700 50%), linear-gradient(135deg, #f5b700 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+      padding-right: 36px;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus, input[type="search"]:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .input-error {
+      border-color: var(--red) !important;
+      box-shadow: 0 0 0 2px rgba(255, 77, 79, 0.25);
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-card {
+      width: 100%;
+      text-align: left;
+      border: 2px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      display: block;
+      transition: border-color 0.15s, background 0.15s, transform 0.08s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .mode-card:active {
+      transform: scale(0.99);
+    }
+
+    .mode-card.active {
+      border-color: var(--gold);
+      background: rgba(245, 183, 0, 0.12);
+      box-shadow: 0 0 0 1px rgba(245, 183, 0, 0.3);
+    }
+
+    .mode-card.active.practice-active {
+      border-color: var(--green);
+      background: rgba(22, 199, 132, 0.12);
+      box-shadow: 0 0 0 1px rgba(22, 199, 132, 0.35);
+    }
+
+    .mode-card .mode-title {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mode-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mode-card.active .radio-dot {
+      border-color: var(--gold);
+    }
+
+    .mode-card.active .radio-dot::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    .mode-card.active.practice-active .radio-dot {
+      border-color: var(--green);
+    }
+
+    .mode-card.active.practice-active .radio-dot::after {
+      background: var(--green);
+    }
+
+    .mode-card .mode-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+      display: block;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 4px 0 16px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1.5px solid var(--border);
+      color: #cfd6e3;
+      cursor: pointer;
+      font-weight: 600;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .chip.active-chip {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 14px 16px;
+      border-radius: 13px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s, opacity 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffd000, #f5a600);
+      color: #111216;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #072015;
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: #ff9b9d;
+      border: 1.5px solid rgba(255, 77, 79, 0.45);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #ffd000);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-tags-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .options.vf-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 14px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      line-height: 1.38;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.12s, background 0.12s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .options.vf-grid .opt-btn {
+      justify-content: center;
+      align-items: center;
+      padding: 18px 12px;
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #2d3345;
+      color: #d6dce8;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .options.vf-grid .opt-letter {
+      margin-top: 0;
+    }
+
+    .opt-btn.selected {
+      border-color: var(--gold);
+      background: rgba(245, 183, 0, 0.14);
+    }
+
+    .opt-btn.selected .opt-letter {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .opt-btn.correct .opt-letter {
+      background: var(--green);
+      color: #092016;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+    }
+
+    .opt-btn.wrong .opt-letter {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .feedback {
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+
+    .feedback.ok {
+      background: var(--green-soft);
+      border: 1.5px solid rgba(22, 199, 132, 0.5);
+      color: #c2fae1;
+    }
+
+    .feedback.bad {
+      background: var(--red-soft);
+      border: 1.5px solid rgba(255, 77, 79, 0.5);
+      color: #ffcfd0;
+    }
+
+    .score-hero {
+      text-align: center;
+      padding: 14px 8px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .score-circle {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      border: 6px solid var(--gold);
+      background: var(--card-2);
+    }
+
+    .score-circle.pass {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .score-circle.fail {
+      border-color: var(--red);
+      color: #ff7b7d;
+    }
+
+    .cat-row {
+      margin-bottom: 11px;
+    }
+
+    .cat-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .mini-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      overflow: hidden;
+    }
+
+    .mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .review-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 10px;
+      font-size: 0.89rem;
+    }
+
+    .review-item.r-wrong {
+      border-left: 4px solid var(--red);
+    }
+
+    .review-item.r-ok {
+      border-left: 4px solid var(--green);
+    }
+
+    .review-q {
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .review-ans {
+      margin: 4px 0;
+    }
+
+    .review-exp {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      color: #d0d7e3;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .resume-box {
+      background: rgba(22, 199, 132, 0.12);
+      border: 1.5px solid rgba(22, 199, 132, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0 12px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-height: 42px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      border-color: var(--gold);
+      color: var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #16c784;
+      color: #072217;
+      font-weight: 800;
+      padding: 11px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      z-index: 999;
+      font-size: 0.9rem;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 7px 11px;
+    }
+
+    .inline-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: -8px 0 14px;
+    }
+
+    .inline-note.err-text {
+      color: #ff8a8c;
+      font-weight: 700;
+    }
+
+    .wa-box {
+      width: 100%;
+      min-height: 120px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      margin-top: 8px;
+    }
+
+    /* ===== PANEL TIPO SOCRATIVE ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .panel-controls {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .panel-controls {
+        grid-template-columns: 1.5fr 1fr 1fr;
+      }
+    }
+
+    .panel-controls input, .panel-controls select {
+      margin-bottom: 0;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+
+    .panel-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .student-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .student-card.is-live {
+      border-color: rgba(22, 199, 132, 0.55);
+      box-shadow: 0 0 0 1px rgba(22, 199, 132, 0.18);
+    }
+
+    .student-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-score-box {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .student-pct {
+      font-size: 1.3rem;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .student-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 9px;
+    }
+
+    .socrative-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin: 8px 0 10px;
+    }
+
+    .sq {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      background: #2f3547;
+    }
+
+    .sq.ok { background: var(--green); }
+    .sq.bad { background: var(--red); }
+
+    .student-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .detail-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .wrong-mini {
+      background: var(--card-3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--red);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      font-size: 0.84rem;
+    }
+
+    .pin-box {
+      max-width: 400px;
+      margin: 12px auto;
+      text-align: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      background: var(--card-2);
+      border-radius: 13px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <div id="jsWarning" class="js-warning">
+      <strong>⚠ Tu teléfono abrió la prueba en el Visor básico (bloquea los botones)</strong>
+      Para poder responder la prueba y ver el panel en vivo:
+      <br>• <b>Android / Samsung:</b> abre el enlace en <b>Google Chrome</b> o <b>Samsung Internet</b>.
+      <br>• <b>iPhone:</b> toca <b>Compartir</b> y elige <b>Abrir en Safari</b> (o <b>Chrome</b>).
+    </div>
+
+    <div class="brand-bar">
+      <div class="brand-title">
+        <div class="star-badge">★</div>
+        <div>Entrenador Carl's Jr.</div>
+      </div>
+      <div class="brand-right">
+        <span class="pill" id="cloudBadge" title="Estado de sincronización con Firebase">
+          <span class="live-dot connecting" id="cloudDot"></span>
+          <span id="cloudText">Conectando...</span>
+        </span>
+        <span class="pill gold" id="topTimer">124 preg.</span>
+        <button type="button" class="panel-nav-btn" id="openPanelBtn">📊 Panel</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA DE INICIO -->
+    <section id="startScreen" class="card">
+      <h1>Evaluación Completa para Entrenador</h1>
+      <p>124 preguntas sin tiempo de espera (88 selección múltiple + 36 Verdadero o Falso). Tu avance se sincroniza en tiempo real en el panel de entrenadores.</p>
+
+      <div id="resumeBox" class="resume-box hidden">
+        <strong>Tienes un intento guardado en progreso.</strong>
+        <div id="resumeMeta" style="margin: 4px 0 10px; color: #b7f5db;"></div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-green" id="resumeBtn" style="min-height:44px; padding:10px;">Continuar</button>
+          <button type="button" class="btn btn-secondary" id="clearSavedBtn" style="min-height:44px; padding:10px;">Empezar de cero</button>
+        </div>
+      </div>
+
+      <div class="alert-box">
+        <strong>⚠ Modo Anti-Confiados:</strong> Sin cuenta regresiva, pero lee cada enunciado <strong>2 veces</strong> antes de confirmar. Meta de aprobación: <strong>90%</strong>.
+      </div>
+
+      <label class="field-label" for="playerName">Tu nombre y apellido *</label>
+      <input type="text" id="playerName" placeholder="Ej: Benjamín Pérez" autocomplete="name" />
+      <div class="inline-note" id="nameNote">Obligatorio: este nombre aparecerá en el panel de resultados en vivo.</div>
+
+      <label class="field-label">1. Elige la modalidad</label>
+      <div class="mode-grid">
+        <button type="button" class="mode-card active" id="modeExam" aria-pressed="true">
+          <span class="mode-title">
+            <span class="mode-left"><span class="radio-dot"></span><span>📝 Modo Examen</span></span>
+            <span class="pill gold" id="examCountPill">124 preg.</span>
+          </span>
+          <span class="mode-desc">Sin respuestas visibles hasta el final. Preguntas y alternativas mezcladas. Registra puntaje por área en vivo y resumen para WhatsApp.</span>
+        </button>
+
+        <button type="button" class="mode-card" id="modePractice" aria-pressed="false">
+          <span class="mode-title">
+            <span class="mode-left"><span class="radio-dot"></span><span>🎯 Modo Práctica / Refuerzo</span></span>
+            <span class="pill green">Con explicación</span>
+          </span>
+          <span class="mode-desc">Ideal para estudiar en el teléfono: te corrige al instante y explica el estándar oficial después de cada pregunta.</span>
+        </button>
+      </div>
+
+      <label class="field-label" for="categoryFilter">2. Elige un tema para reforzar (o la prueba completa)</label>
+      <select id="categoryFilter">
+        <option value="ALL">Todos los temas (124 preguntas completas)</option>
+        <option value="Seguridad Alimentaria y Manos">Solo Seguridad Alimentaria, Contaminación y Lavado de Manos (15 preguntas)</option>
+        <option value="Entrenador, SUPER y Servicio">Solo Entrenador: SUPER, EPDSA, SMART, Círculo de Influencia y COACH (18 preguntas)</option>
+        <option value="Caducidades, PLV y Línea">Solo Caducidades, PLV y Tiempos en Línea (incl. Tocino) (18 preguntas)</option>
+        <option value="Temperaturas y Equipos">Solo Temperaturas (°F), Equipos y Sanitizante (14 preguntas)</option>
+        <option value="Línea Big Angus (+ Oz)">Solo Recetas: Línea Big Angus (+ Oz) (10 preguntas)</option>
+        <option value="Regular, Pollo y Desayunos (+ Oz)">Solo Recetas: Regular, Pollo y Desayunos (+ Oz) (13 preguntas)</option>
+        <option value="Fritos, Porciones y Shake">Solo Fritos, Porciones, Helados y Shake (14 preguntas)</option>
+        <option value="Aceite, Filtrado y Equipos">Solo Aceite, Filtrado, Boquillas y Equipos (16 preguntas)</option>
+        <option value="StarCORE (Esencial)">Solo StarCORE (Esencial: CORE, Puntos y A/B/C/F) (6 preguntas)</option>
+        <option value="VF_ONLY">Solo Verdadero o Falso (36 preguntas trampa)</option>
+      </select>
+
+      <div class="topic-chips" id="topicChips">
+        <button type="button" class="chip" data-cat="Seguridad Alimentaria y Manos">Seguridad Alimentaria y Manos (15)</button>
+        <button type="button" class="chip" data-cat="Entrenador, SUPER y Servicio">Entrenador, SUPER y Servicio (18)</button>
+        <button type="button" class="chip" data-cat="Caducidades, PLV y Línea">Caducidades, PLV y Línea (18)</button>
+        <button type="button" class="chip" data-cat="Temperaturas y Equipos">Temperaturas y Equipos (14)</button>
+        <button type="button" class="chip" data-cat="Línea Big Angus (+ Oz)">Línea Big Angus (+ Oz) (10)</button>
+        <button type="button" class="chip" data-cat="Regular, Pollo y Desayunos (+ Oz)">Regular, Pollo y Desayunos (+ Oz) (13)</button>
+        <button type="button" class="chip" data-cat="Fritos, Porciones y Shake">Fritos, Porciones y Shake (14)</button>
+        <button type="button" class="chip" data-cat="Aceite, Filtrado y Equipos">Aceite, Filtrado y Equipos (16)</button>
+        <button type="button" class="chip" data-cat="StarCORE (Esencial)">StarCORE (Esencial) (6)</button>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="startBtn">Comenzar Modo Examen (124 preguntas) →</button>
+    </section>
+
+    <!-- PANTALLA DE PREGUNTA -->
+    <section id="quizScreen" class="card hidden">
+      <div class="top-actions">
+        <span class="pill" id="activeModeBadge">Modo Examen</span>
+        <button type="button" class="link-btn" id="exitMenuBtn">← Cambiar tema / Menú</button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">Pregunta 1 de 124</span>
+          <span id="scoreLive">Respondidas: 0</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressBar"></div>
+        </div>
+      </div>
+
+      <div class="q-header">
+        <div class="q-tags-left">
+          <span class="pill gold" id="qCategory">Categoría</span>
+          <span class="pill blue" id="qTypeTag">Selección múltiple</span>
+        </div>
+        <span class="pill warn">👀 Lee 2 veces</span>
+      </div>
+
+      <div class="q-text" id="qText"></div>
+
+      <div class="options" id="optionsWrap"></div>
+
+      <div id="feedbackBox" class="feedback hidden"></div>
+
+      <div class="btn-row">
+        <button type="button" id="confirmBtn" class="btn btn-primary" disabled>Selecciona una opción</button>
+        <button type="button" id="nextBtn" class="btn btn-green hidden">Siguiente pregunta →</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE RESULTADOS -->
+    <section id="resultScreen" class="card hidden">
+      <div class="score-hero">
+        <div class="score-circle" id="scoreCircle">0%</div>
+        <h2 id="resultHeadline">Resultado final</h2>
+        <p id="resultSub" style="margin-bottom:6px;"></p>
+        <span class="pill green" id="resultSyncPill">✓ Guardado en el panel en vivo</span>
+      </div>
+
+      <div id="missingNameWrap" class="hidden" style="margin-bottom:12px;">
+        <label class="field-label" for="resultNameInput">Agrega tu nombre antes de enviar a WhatsApp:</label>
+        <input type="text" id="resultNameInput" placeholder="Tu nombre y apellido" style="margin-bottom:4px;" />
+      </div>
+
+      <div class="btn-row" style="margin-top:0; margin-bottom:18px;">
+        <button type="button" class="btn btn-green" id="copyWaBtn">📋 Copiar resultado para WhatsApp</button>
+        <button type="button" class="btn btn-primary hidden" id="retryWrongBtn">🎯 Repasar solo mis errores</button>
+        <button type="button" class="btn btn-secondary" id="restartMenuBtn">↻ Elegir otro tema / Nuevo intento</button>
+      </div>
+
+      <div id="manualCopyWrap" class="hidden" style="margin-bottom:16px;">
+        <div class="field-label">Si tu teléfono no copió automáticamente, selecciona y copia este texto:</div>
+        <textarea id="manualCopyText" class="wa-box" readonly></textarea>
+      </div>
+
+      <h2>Rendimiento por área</h2>
+      <div id="categoryBreakdown" style="margin-bottom: 18px;"></div>
+
+      <h2>Revisión de respuestas</h2>
+      <div class="filter-tabs">
+        <button type="button" class="tab-btn active" id="tabWrong">Solo incorrectas</button>
+        <button type="button" class="tab-btn" id="tabAll">Ver todas</button>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+
+    <!-- PANTALLA PANEL EN VIVO TIPO SOCRATIVE -->
+    <section id="panelScreen" class="card hidden">
+      <div class="top-actions" style="margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <h2 style="margin:0;">📊 Panel en Vivo — Entrenadores</h2>
+          <span class="pill green" id="panelLiveBadge"><span class="live-dot"></span> Tiempo real</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="link-btn" id="copyPanelLinkBtn">🔗 Copiar link del panel</button>
+          <button type="button" class="link-btn" id="backFromPanelBtn">← Volver a la prueba</button>
+        </div>
+      </div>
+
+      <!-- BLOQUEO POR PIN -->
+      <div id="pinGate" class="pin-box">
+        <div style="font-size:2.2rem; margin-bottom:6px;">🔐</div>
+        <h2 style="margin-bottom:6px;">Acceso para Entrenadores</h2>
+        <p>Ingresa el PIN compartido para ver los resultados en tiempo real, el avance pregunta por pregunta y los errores por persona.</p>
+        <input type="password" id="pinInput" inputmode="numeric" placeholder="Ingresa el PIN" autocomplete="off" />
+        <div id="pinError" class="inline-note err-text hidden" style="margin-bottom:12px;">PIN incorrecto. Intenta nuevamente.</div>
+        <button type="button" class="btn btn-primary" id="unlockPinBtn">Entrar al Panel en Vivo →</button>
+      </div>
+
+      <!-- CONTENIDO DEL PANEL DESBLOQUEADO -->
+      <div id="panelContent" class="hidden">
+        <div id="panelDbError" class="error-banner hidden"></div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Intentos totales</div>
+            <div class="kpi-value" id="kpiTotal">0</div>
+            <div class="kpi-sub" id="kpiFinalizados">0 finalizados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">En vivo ahora</div>
+            <div class="kpi-value" style="color:var(--green);" id="kpiLive">0</div>
+            <div class="kpi-sub">Respondiendo</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Aprobados (≥90%)</div>
+            <div class="kpi-value" style="color:var(--gold);" id="kpiPass">0</div>
+            <div class="kpi-sub" id="kpiPassRate">0% de finalizados</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Promedio general</div>
+            <div class="kpi-value" style="color:var(--blue);" id="kpiAvg">0%</div>
+            <div class="kpi-sub">Acierto global</div>
+          </div>
+        </div>
+
+        <div class="filter-tabs" style="margin-top:4px;">
+          <button type="button" class="tab-btn active" id="panelTabLive">👥 En vivo y Resultados</button>
+          <button type="button" class="tab-btn" id="panelTabAnalytics">📉 Temas y Errores del Equipo</button>
+        </div>
+
+        <!-- SUBVISTA 1: EN VIVO / RESULTADOS -->
+        <div id="panelLiveView">
+          <div class="panel-controls">
+            <input type="search" id="panelSearch" placeholder="🔍 Buscar por nombre..." />
+            <select id="panelModeFilter">
+              <option value="ALL">Todas las modalidades</option>
+              <option value="exam">Solo Modo Examen</option>
+              <option value="practice">Solo Modo Práctica</option>
+            </select>
+            <select id="panelSort">
+              <option value="recent">Ordenar: Más recientes</option>
+              <option value="high">Ordenar: Mayor %</option>
+              <option value="low">Ordenar: Menor %</option>
+              <option value="name">Ordenar: Nombre (A–Z)</option>
+            </select>
+          </div>
+
+          <div class="topic-chips" id="panelStatusChips" style="margin-bottom:12px;">
+            <button type="button" class="chip active-chip" data-status="ALL">Todos</button>
+            <button type="button" class="chip" data-status="en_curso">🟢 En curso</button>
+            <button type="button" class="chip" data-status="finalizado">✅ Finalizados</button>
+            <button type="button" class="chip" data-status="pass">🏆 Aprobados (≥90%)</button>
+            <button type="button" class="chip" data-status="fail">📌 Bajo 90%</button>
+          </div>
+
+          <div class="panel-actions-bar">
+            <span style="font-size:0.83rem; color:var(--muted);" id="panelCountLabel">Mostrando 0 registros</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">⬇ Exportar CSV</button>
+              <button type="button" class="btn btn-danger btn-sm" id="clearRoomBtn">🗑 Limpiar sala</button>
+            </div>
+          </div>
+
+          <div id="studentsList"></div>
+        </div>
+
+        <!-- SUBVISTA 2: ANALÍTICA DEL EQUIPO -->
+        <div id="panelAnalyticsView" class="hidden">
+          <h2 style="margin-top:4px;">Rendimiento promedio por área (de menor a mayor)</h2>
+          <p>Te muestra de inmediato qué temas le están costando más al equipo para reforzarlos en el Talk In o en estación.</p>
+          <div id="teamCategoryStats" style="margin-bottom:20px;"></div>
+
+          <h2>Top 12 preguntas con más errores</h2>
+          <p>Las trampas donde más personas se han equivocado hasta ahora.</p>
+          <div id="topMissedQuestions"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden">¡Listo!</div>
+
+  <!-- Firebase Realtime Database (Compat SDK para funcionar tanto en GitHub Pages como en archivo local) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var warnEl = document.getElementById("jsWarning");
+      if (warnEl) warnEl.style.display = "none";
+
+      // ================================================================
+      // CONFIGURACIÓN DE FIREBASE Y PIN DEL PANEL EN VIVO
+      // Cambia PANEL_PIN por la clave que quieras compartir con los demás entrenadores
+      // ================================================================
+      var FIREBASE_CONFIG = {
+        authDomain: "prueba-entrenador-vitacura.firebaseapp.com",
+        databaseURL: "https://prueba-entrenador-vitacura-default-rtdb.firebaseio.com",
+        projectId: "prueba-entrenador-vitacura"
+      };
+      var PANEL_PIN = "2026";
+      var DB_ROOT = "sesiones";
+
+      var BANK = [{"id": 1, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "Al terminar de armar hamburguesas crudas en parrilla, un compañero usa las mismas pinzas para acomodar carne ya cocida. ¿Qué tipo de contaminación ocurrió y qué pinzas exige el estándar?", "options": ["Contaminación cruzada; se deben usar pinzas amarillas o azules para producto crudo y pinzas metálicas para cocido", "Contaminación directa; se deben usar pinzas amarillas o azules para producto crudo y pinzas metálicas para cocido", "Contaminación cruzada; se deben usar pinzas metálicas para producto crudo y pinzas amarillas o azules para cocido", "Contaminación química; se deben cambiar las pinzas cada 20 minutos independientemente del producto"], "correct": 0, "explanation": "La contaminación cruzada es la transferencia de un contaminante desde una fuente contaminada a otra que no lo está. Se evita usando pinzas distintas: amarillas o azules para producto crudo y metálicas para cocido, además de lavar manos, desinfectar y no tocar la carne con las manos."}, {"id": 2, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "Asocia correctamente cada ejemplo con su tipo de contaminación directa: un cabello/pedazo de plástico, un residuo de detergente/desinfectante y estornudar o toser sobre la comida.", "options": ["Cabello/plástico: Física | Detergente/desinfectante: Química | Estornudar/toser: Biológica", "Cabello/plástico: Cruzada | Detergente/desinfectante: Física | Estornudar/toser: Biológica", "Cabello/plástico: Biológica | Detergente/desinfectante: Química | Estornudar/toser: Cruzada", "Cabello/plástico: Física | Detergente/desinfectante: Biológica | Estornudar/toser: Química"], "correct": 0, "explanation": "Los 3 tipos de contaminación directa son: Física (partícula sólida ajena como cabello o plástico), Química (sustancias como desinfectante o detergente) y Biológica (virus o bacterias, por ejemplo al estornudar o toser)."}, {"id": 3, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿Cuál es la secuencia CORRECTA del procedimiento oficial de lavado de manos en Carl's Jr.?", "options": ["Dispensar toalla antes; agua tibia (100°F a 110°F), jabón y espuma; frotar manos, dedos, muñecas y antebrazos 20 seg; enjuagar; secar con toalla; aplicar esterilizador con toalla; guantes limpios", "Dispensar toalla antes; agua a 120°F, jabón y espuma; frotar manos y muñecas 15 seg; enjuagar; secar con toalla; aplicar esterilizador directo con la mano; guantes limpios", "Mojar con agua tibia (100°F a 110°F), jabón y espuma; frotar manos y dedos 20 seg; secar con toalla; dispensar toalla después; aplicar esterilizador con toalla; guantes limpios", "Dispensar toalla antes; agua fría, jabón y espuma; frotar manos, dedos, muñecas y antebrazos 20 seg; enjuagar; secar con toalla; ponerse guantes y luego esterilizar"], "correct": 0, "explanation": "¡Fíjate en los detalles clave! Se dispensa la toalla ANTES, se moja con agua tibia (100°F a 110°F), se aplica jabón y SE HACE ESPUMA para activarlo, se frotan manos, dedos, muñecas y antebrazos por 20 segundos, se enjuaga, se seca con la toalla de papel, se aplica el esterilizador usando la toalla de papel y luego se colocan guantes desechables limpios."}, {"id": 4, "type": "vf", "category": "Seguridad Alimentaria y Manos", "question": "VERDADERO O FALSO: Si los guantes desechables solo tocaron pan y no se ven sucios, se pueden lavar con agua y jabón y reutilizar una sola vez durante el turno.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Los guantes desechables NUNCA se lavan ni se reutilizan; son de un solo uso y deben cambiarse por unos limpios tras el lavado de manos."}, {"id": 5, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿En qué momentos del turno es obligatorio lavarse las manos según el manual?", "options": ["Antes de empezar el turno, antes de volver a la estación, antes y después de manejar o preparar comida, después de comer y regularmente durante el turno", "Solo al iniciar el turno, después de ir al baño, cada 20 minutos, al posicionarse, al tocar productos crudos y cocidos y al tocar cualquier superficie sucia o contaminada", "Únicamente antes y después de manipular carnes crudas o pollo crudo, después de ir al baño y al empezar o terminar el turno", "Antes de empezar el turno, después de comer, después de ir al baño y al cambiar de estación cada 2 horas, aparte del lavado cada 20 minutos"], "correct": 0, "explanation": "El lavado de manos es obligatorio antes de empezar el turno, antes de volver a la estación, antes de manejar o preparar comida, después de preparar comida, después de comer y regularmente durante todo el turno."}, {"id": 6, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "No confundas estas dos temperaturas de agua: ¿a cuánto debe estar el agua del lavamanos y cuál es la temperatura MÍNIMA del agua de la tarja de lavado (WASH)?", "options": ["Lavamanos: 100°F a 110°F | Tarja de lavado (WASH): mínimo 120°F", "Lavamanos: mínimo 120°F | Tarja de lavado (WASH): 100°F a 110°F", "Ambas deben estar entre 100°F y 110°F", "Lavamanos: 80°F a 90°F | Tarja de lavado (WASH): mínimo 140°F"], "correct": 0, "explanation": "¡Trampa clásica de cruce! Agua del lavamanos = 100°F a 110°F. Agua de la tarja de lavado (WASH) = mínimo 120°F."}, {"id": 7, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿Cada cuánto tiempo se debe realizar el lavado de pinzas y cambros?", "options": ["Cada 4 horas", "Cada 20 minutos", "Cada 8 horas", "Cada 6 horas"], "correct": 0, "explanation": "El lavado de pinzas y cambros se realiza cada 4 horas (igual que la limpieza fija de dispensadores)."}, {"id": 8, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿Qué sucede con las bacterias según la temperatura: bajo 41°F, entre 41°F y 140°F, y sobre 160°F?", "options": ["Bajo 41°F están latentes | De 41°F a 140°F se reproducen | Sobre 160°F mueren", "Bajo 41°F mueren por congelación | De 41°F a 140°F están latentes | Sobre 140°F mueren", "Bajo 36°F se reproducen lento | De 41°F a 140°F mueren | Sobre 160°F se activan", "Bajo 41°F están latentes | De 41°F a 120°F se reproducen | Sobre 140°F mueren todas"], "correct": 0, "explanation": "Ojo con la trampa de 140°F: en la zona de peligro (41°F a 140°F) se reproducen, bajo 41°F quedan latentes (no mueren) y mueren recién sobre los 160°F."}, {"id": 9, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "Identifica cuál lista contiene ÚNICAMENTE alimentos de ALTO RIESGO:", "options": ["Carnes, aves, pescados, lácteos, verduras de hojas crudas, frutas y verduras cocidas y cortadas", "Verduras con cáscara, verduras cocidas, pollo crudo, quesos y carnes crudas", "Frutas con cáscara, cereales secos, lácteos, huevo, soya, legumbres, gluten, carnes rojas y blancas crudas", "Carne cruda, pollo crudo, pescado crudo, lácteos, legumbres secas, frutas o verduras cocidas y cortadas"], "correct": 0, "explanation": "Alto riesgo: carnes, aves y pescado, lácteos, verduras de hojas crudas, frutas y verduras cocidas y cortadas. Bajo riesgo: frutas y verduras con cáscara, cereales y legumbres secos, azúcar y alimentos envasados al vacío."}, {"id": 10, "type": "vf", "category": "Seguridad Alimentaria y Manos", "question": "VERDADERO O FALSO: Las frutas y verduras CON cáscara y los alimentos envasados al vacío se clasifican como alimentos de BAJO riesgo.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Frutas y verduras con cáscara, cereales y legumbres secos, azúcar y alimentos envasados al vacío son de bajo riesgo. (En cambio, las verduras de hojas crudas y las frutas/verduras cocidas y cortadas son de alto riesgo)."}, {"id": 11, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿Qué significan TCS y PHF en seguridad alimentaria?", "options": ["TCS: Time/Temperature Control for Safety (alimentos que requieren control de tiempo y temperatura) | PHF: alimentos potencialmente peligrosos (alto riesgo)", "TCS: Temperature Control System (alimentos fríos) | PHF: Productos Herméticos de Frescura (alto riesgo)", "TCS: Total Cold Storage (control en refrigeración) | PHF: Productos de Frecuencia Horaria (bajo riesgo)", "TCS: Time/Temperature Control for Safety (alimentos congelados) | PHF: Preparaciones Higiénicas Finales (alto riesgo)"], "correct": 0, "explanation": "TCS (Time/Temperature Control for Safety) y PHF (alimentos potencialmente peligrosos) son dos nombres para los alimentos de alto riesgo que requieren control de tiempo y temperatura para evitar la proliferación de bacterias."}, {"id": 13, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿Cuáles son los 4 grupos de riesgo ante una ETA y cuáles son sus síntomas más comunes?", "options": ["Grupos: menores de 5 años, mayores de 60 años, embarazadas y enfermos | Síntomas: vómitos, dolores abdominales, diarrea y fiebre", "Grupos: menores de 5 años, mayores de 50 años, embarazadas y enfermos | Síntomas: vómitos, mareos, diarrea y escalofríos", "Grupos: menores de 10 años, mayores de 60 años, embarazadas y enfermos | Síntomas: dolores abdominales, fiebre, tos, mareos y urticaria", "Grupos: menores de 5 años, mayores de 60 años, deportistas y enfermos | Síntomas: diarrea, fiebre, urticaria y dolor de cabeza"], "correct": 0, "explanation": "Grupos de riesgo: menores de 5 años, mayores de 60 años, embarazadas y enfermos (adultos sanos de 25 años NO son grupo de riesgo). Síntomas comunes de ETA: vómitos, dolores abdominales, diarrea y fiebre."}, {"id": 14, "type": "mc", "category": "Seguridad Alimentaria y Manos", "question": "¿Qué debes hacer si un invitado presenta una reacción alérgica en el local (dificultad para respirar, urticaria, calambres, diarrea o vómitos)?", "options": ["Pedir asistencia médica si es necesario y revisar la tabla nutricional para identificar el producto que causó la reacción", "Darle agua fría, esperar 15 minutos para ver si cede y revisar la tabla nutricional si el malestar continúa", "Pedir asistencia médica si es necesario y ofrecerle un cambio de plato sin revisar la tabla nutricional", "Revisar la tabla nutricional primero y administrar un antialérgico del botiquín antes de pedir asistencia"], "correct": 0, "explanation": "Las reacciones alérgicas graves pueden ser mortales: se debe pedir asistencia médica si es necesario y revisar la tabla nutricional para identificar el producto que causó la reacción."}, {"id": 15, "type": "vf", "category": "Seguridad Alimentaria y Manos", "question": "VERDADERO O FALSO: El arroz forma parte de los 8 alérgenos alimentarios más comunes, mientras que la soja y el cacahuate no.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Al revés: el arroz NO es uno de los 8 alérgenos comunes, mientras que el cacahuate, el huevo y la soja SÍ lo son."}, {"id": 16, "type": "vf", "category": "Seguridad Alimentaria y Manos", "question": "VERDADERO O FALSO: En el lavado de manos basta con aplicarse jabón sin hacer espuma y frotar solo las palmas durante 15 segundos, sin usar la toalla de papel para aplicar el esterilizador.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Hay que hacer espuma para activar el jabón, frotar manos, dedos, muñecas y antebrazos por 20 SEGUNDOS (no 15), secar con la toalla de papel y aplicar el esterilizador con la toalla de papel antes de ponerse guantes limpios."}, {"id": 17, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "Según el Glosario oficial de Carl's Jr., ¿qué significa cada letra del acrónimo SUPER?", "options": ["S: Sonrisas | U: Urgencia | P: Placer | E: Enfocado | R: Recuperar", "S: Servicio | U: Unión | P: Puntualidad | E: Empatía | R: Rapidez", "S: Sonrisas | U: Urgencia | P: Presentación | E: Escuchar | R: Repetir", "S: Seguridad | U: Urgencia | P: Pedido | E: Enfocado | R: Recuperar"], "correct": 0, "explanation": "Según el Glosario oficial y el solucionario de Carl's Jr.: S = Sonrisas, U = Urgencia, P = Placer (también ligado a ser educado/cortés en el trato), E = Enfocado (y comprometido), R = Recuperar."}, {"id": 18, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "¿Cuál es el orden correcto de las 5 puntas de la estrella del Servicio Super Star?", "options": ["Orden: 1. El invitado siempre es lo primero, 2. Hazlo bien desde la primera vez, 3. No discuta haga lo correcto, 4. Es un placer servir a los invitados, 5. Yo soy el responsable", "Orden: 1. El invitado siempre es lo primero, 2. No discuta haga lo correcto, 3. Hazlo bien desde la primera vez, 4. Yo soy el responsable, 5. Es un placer servir a los invitados", "Orden: 1. Hazlo bien desde la primera vez, 2. Es un placer servir a los invitados, 3. El invitado siempre es lo primero, 4. No discuta haga lo correcto, 5. Yo soy el responsable", "Orden: 1. El invitado siempre es lo primero, 2. Yo soy el responsable, 3. Hazlo bien desde la primera vez, 4. No discuta haga lo correcto, 5. Es un placer servir a los invitados"], "correct": 0, "explanation": "Las 5 puntas de la estrella en orden: 1) El invitado siempre es lo primero, 2) Hazlo bien desde la primera vez, 3) No discuta, haga lo correcto, 4) Es un placer servir a los invitados, 5) Yo soy el responsable."}, {"id": 19, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "Al aplicar EPDSA frente a un reclamo de un invitado, ¿cuál es el orden exacto de las siglas y cómo debes manejar el paso 'D' (Disculparse)?", "options": ["Escuchar -> Permanecer calmado -> Disculparse (sin admitir culpa ni responsabilidad) -> Solucionar -> Agradecer", "Escuchar -> Preguntar -> Disculparse (admitiendo que la cocina cometió un error grave) -> Solucionar -> Agradecer", "Explicar -> Permanecer calmado -> Disculparse -> Servir -> Agradecer", "Escuchar -> Disculparse -> Permanecer calmado -> Solucionar -> Regalar siempre un combo"], "correct": 0, "explanation": "¡Detalle clave del examen de entrenador! EPDSA = Escuchar, Permanecer calmado, Disculparse, Solucionar, Agradecer. Y al disculparse se debe hacer SIN admitir culpa ni responsabilidad (y nunca culpar a un compañero)."}, {"id": 20, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "En el Círculo de Influencia, ¿cuáles son los 3 principios que guían las responsabilidades de cada estación y qué debes hacer si un invitado necesita apoyo mientras realizas una tarea secundaria?", "options": ["Principios: Limpieza, Organización y Abastecido - En buen estado | Si necesita apoyo: detener la tarea y asistirlo primero", "Principios: Rapidez, Costos y Limpieza | Si necesita apoyo: terminar de limpiar y luego asistirlo", "Principios: Limpieza, Organización y Sonrisa | Si necesita apoyo: derivarlo directamente al gerente", "Principios: Calidad, Servicio y Limpieza | Si necesita apoyo: pedirle que espere en caja"], "correct": 0, "explanation": "Círculo de Influencia se guía por: Limpieza, Organización y Abastecido - En buen estado. Y la regla de oro en tareas de recuperación/secundarias es: si un invitado necesita cualquier apoyo, PARE lo que está haciendo, asista al invitado y luego regrese."}, {"id": 21, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "En la estación de Servicio, ¿cuál de estas opciones contiene SOLO responsabilidades PRIMARIAS del Círculo de Influencia?", "options": ["Toma de órdenes con SMART, Centerpost, malteadas y entrega en comedor", "Toma de órdenes con SMART, limpieza de baños, mesas y puertas de vidrio", "Limpieza de barra de bebidas, pisos, baños y cajas", "Centerpost, barrer pisos, entrega en comedor y abastecimiento de baños"], "correct": 0, "explanation": "En Servicio, las tareas PRIMARIAS son: toma de órdenes con SMART, Centerpost, malteadas y entrega en comedor (en caja: tomar órdenes y colectar pago). Las SECUNDARIAS son cajas, barra de bebidas, mesas, baños, pisos y puertas de vidrio."}, {"id": 22, "type": "vf", "category": "Entrenador, SUPER y Servicio", "question": "VERDADERO O FALSO: En el guión SMART de caja, siempre debes asumir que el pedido del invitado es combo MEDIANO a menos que pida combo grande.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Trampa directa del guión SMART: siempre se asume que el pedido es combo GRANDE (a menos que el invitado solicite combo mediano) y se orienta al invitado al producto Angus Original."}, {"id": 23, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "¿Qué significa cada letra del guión SMART en caja y cuántos portion cups se entregan por combo en la despedida (Thanks)?", "options": ["S: Sonría y sugiera | M: Mejor en combo | A: Adicionales | R: Repita la orden | T: Thanks — 2 portion cups por combo", "S: Salude y sonría | M: Menú del día | A: Agradezca | R: Rapidez | T: Thanks — 1 portion cup por combo", "S: Sonría y salude | M: Mediano o grande | A: App Carl's | R: Recomiende | T: Thanks — 3 portion cups por combo", "S: Servicio y sonrisa | M: Mejor en combo | A: Adicionales | R: Registre | T: Thanks — sin portion cups"], "correct": 0, "explanation": "SMART = Sonría, Mejor en combo, Adicionales, Repita la orden, Thanks (Gracias). En Thanks se entregan 2 portion cups por combo, se indica la torre de bebidas/aderezos y se invita a responder la encuesta de satisfacción."}, {"id": 24, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "Según los tips para garantizar el Servicio Super Star (SSS), ¿en menos de cuántos minutos debe atender la estación del cajero al invitado y qué debe incluir el uniforme?", "options": ["Atender antes de 4 minutos; uniforme completo y limpio con piocha y gorro", "Atender antes de 2 minutos; uniforme sin gorro en caja", "Atender antes de 5 minutos; solo polera y delantal", "Atender antes de 3 minutos; piocha opcional si se presenta por su nombre"], "correct": 0, "explanation": "Estación del cajero: atender antes de 4 minutos, personal con uniforme completo y limpio (piocha y gorro), dar la bienvenida sonriendo y mirando a los ojos, venta sugestiva, repetir la orden, sugerir App Carl's Jr., agradecer y ofrecer encuesta."}, {"id": 25, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "En el método C.O.A.C.H. utilizado por entrenadores y líderes, ¿qué significa cada sigla?", "options": ["C: Conectar | O: Observar | A: Evaluar | C: Clarificar | H: Explicar cómo", "C: Conectar | O: Orientar | A: Acompañar | C: Comprobar | H: Hacer seguimiento", "C: Comunicar | O: Observar | A: Aprobar | C: Calificar | H: Hablar en equipo", "C: Corregir | O: Ordenar | A: Apoyar | C: Controlar | H: Hacerlo tú mismo"], "correct": 0, "explanation": "Glosario oficial de entrenamiento — C.O.A.C.H.: C = Conectar, O = Observar, A = Assess (Evaluar), C = Clarificar, H = How (Explicar cómo)."}, {"id": 26, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "¿Cuál es la diferencia exacta entre Talk In, Talk Out y Pathing?", "options": ["Talk In: charla pre turno | Talk Out: charla post turno | Pathing: recorrido del turno", "Talk In: charla post turno | Talk Out: charla pre turno | Pathing: reunión mensual gerencial", "Talk In: encuesta al invitado | Talk Out: cierre de caja | Pathing: limpieza de patio", "Talk In: evaluación escrita | Talk Out: revisión de inventario | Pathing: tablero ROS"], "correct": 0, "explanation": "Talk In = charla pre turno para comunicar objetivos, asignaciones de estaciones y tareas; Talk Out = charla post turno para revisar si se cumplieron; Pathing = recorrido del turno."}, {"id": 27, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "¿Qué significan QSC, ROS, CSO y KPI's en las operaciones de Carl's Jr.?", "options": ["QSC: Quality, Service, Cleanliness | ROS: Restaurant Operating System | CSO: Oportunidades de servicio al cliente | KPI's: Indicador Clave de Desempeño", "QSC: Quality, Safety, Control | ROS: Reporte Operativo Semanal | CSO: Control Sanitario Oficial | KPI's: Kilos Por Inventario", "QSC: Quick, Safe, Clean | ROS: Registro de Órdenes de Servicio | CSO: Costo de Servicio Operativo | KPI's: Indicador de Calidad", "QSC: Quality, Service, Cleanliness | ROS: Revisión de Operaciones Sanitarias | CSO: Centro de Servicio Online | KPI's: Indicador de Caja"], "correct": 0, "explanation": "Siglas clave del glosario: QSC = Quality, Service, Cleanliness; ROS = Restaurant Operating System (Tablero ROS); CSO = Customer Service Opportunities (Oportunidades de servicio al cliente); KPI's = Key Performance Indicator (Indicador Clave de Desempeño)."}, {"id": 28, "type": "vf", "category": "Entrenador, SUPER y Servicio", "question": "VERDADERO O FALSO: En el Servicio Super Star, la 'Ejecución' (procedimientos, exactitud, comida caliente) es más importante que la 'Experiencia' (sonrisas, amabilidad, actitud).", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Ejecución ('lo que hacemos') y Experiencia ('cómo nos relacionamos') son IGUAL DE IMPORTANTES para el Servicio Super Star."}, {"id": 29, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "Compara las responsabilidades en el Servicio Super Star (SSS) del Empleado, el Líder de turno y el Gerente:", "options": ["Empleado: brinda SSS desde su estación | Líder de turno: lidera el SSS del equipo en el turno | Gerente: modela y administra el SSS y responde por resultados", "Empleado: solo limpia y apoya | Líder de turno: administra el restaurante y costos | Gerente: solo atiende reclamos y hace Talk In", "Empleado: brinda SSS solo en caja | Líder de turno: modela y responde por resultados totales | Gerente: ejecuta tareas operativas sin supervisar", "Empleado: lidera el SSS en su estación | Líder de turno: modela y administra el SSS | Gerente: solo supervisa el cumplimiento del turno"], "correct": 0, "explanation": "Roles SSS: Empleado = brindar SSS a cada invitado en cada visita desde su estación; Líder de turno = liderar el SSS del equipo durante el turno; Gerente = modelar y administrar el SSS y ser responsable del desempeño y resultados."}, {"id": 30, "type": "vf", "category": "Entrenador, SUPER y Servicio", "question": "VERDADERO O FALSO: El tablero ROS sirve para comunicar e involucrar al equipo en la operación y debe ser completado por la persona a cargo del turno.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! El tablero ROS comunica e involucra al equipo en la operación y se recomienda que lo complete la persona a cargo del turno para verificar personal vs. volumen de ventas y presupuesto."}, {"id": 31, "type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "¿Cuál de estos NO corresponde a uno de los 5 Valores oficiales de Carl's Jr.?", "options": ["Orientados al servicio y Enfoque orientado a la acción", "Responsable y Espíritu emprendedor", "Personas enfocadas", "Competencia individual y Rapidez a cualquier costo"], "correct": 3, "explanation": "Los 5 valores oficiales de Carl's Jr. son: Orientados al servicio, Enfoque orientado a la acción, Responsable, Espíritu emprendedor y Personas enfocadas."}, {"id": 32, "type": "vf", "category": "Entrenador, SUPER y Servicio", "question": "VERDADERO O FALSO: En el guión SMART, si un invitado ya tiene la App de Carl's Jr., debes solicitarle el ID y preguntarle si desea hacer uso de algún beneficio disponible.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! En el paso Repita la orden se pregunta si acumula Carl's Points: si no tiene la App se invita a descargarla desde el QR, y si ya la tiene se solicita el ID y se pregunta si desea usar algún beneficio."}, {"id": 33, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "¿Cuánto dura el tocino en cada una de sus 4 etapas: descongelación, vencimiento, porcionado y cocinado en línea?", "options": ["24 hrs descongelación | 7 días vencimiento | 48 hrs porcionado | 1 hora cocinado en línea", "12 hrs descongelación | 7 días vencimiento | 24 hrs porcionado | 2 horas cocinado en línea", "24 hrs descongelación | 14 días vencimiento | 48 hrs porcionado | 30 minutos cocinado en línea", "24 hrs descongelación | 5 días vencimiento | 48 hrs porcionado | 1 hora cocinado en línea"], "correct": 0, "explanation": "¡Clave total! Tocino: 24 hrs descongelación, 7 días vencimiento crudo, 48 hrs porcionado y 1 HORA cocinado en línea."}, {"id": 34, "type": "vf", "category": "Caducidades, PLV y Línea", "question": "VERDADERO O FALSO: Al abrir una cubeta de helado se le pega una etiqueta PLV con vencimiento a 21 días.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Trampa estrella: en el helado abierto NO se usa PLV; se anota R (fecha de recepción), A (fecha de apertura) y vencimiento a 21 días."}, {"id": 35, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Compara Palta, Guacamole y Salsa Fresca: ¿cuál opción tiene TODOS los datos de descongelación, preparación, vencimiento y línea exactos?", "options": ["Palta: 12 hrs desc., 24 hrs venc., 4 hrs en línea (baño maría inverso 36°F–41°F) | Guacamole: 1 bolsa pulpa + 32 oz salsa fresca, 12 hrs preparado, 4 hrs en línea | Salsa fresca: 12 hrs preparado", "Palta: 24 hrs desc., 24 hrs venc., 4 hrs en línea (baño maría inverso 36°F–41°F) | Guacamole: 1 bolsa pulpa + 32 oz salsa fresca, 24 hrs preparado, 4 hrs en línea | Salsa fresca: 12 hrs preparado", "Palta: 12 hrs desc., 24 hrs venc., 4 hrs en línea (baño maría inverso 36°F–41°F) | Guacamole: 1 bolsa pulpa + 16 oz salsa fresca, 12 hrs preparado, 4 hrs en línea | Salsa fresca: 24 hrs preparado", "Palta: 12 hrs desc., 48 hrs venc., 4 hrs en línea (baño maría inverso 36°F–41°F) | Guacamole: 2 bolsas pulpa + 32 oz salsa fresca, 12 hrs preparado, 4 hrs en línea | Salsa fresca: 12 hrs preparado"], "correct": 0, "explanation": "Ojo: tanto palta como guacamole duran 4 HORAS en línea. En refrigeración/preparado: palta dura 24 hrs (12 hrs desc.), guacamole 12 hrs (1 bolsa pulpa + 32 oz salsa fresca) y salsa fresca 12 hrs."}, {"id": 36, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Compara Pan Ciabatta vs. Pan Sésamo y Pan Brioche:", "options": ["Ciabatta: 1 hr desc., 48 hrs venc. (máx. 6 por bandeja) | Sésamo y Brioche: 6 hrs desc., 5 días venc.; sésamo tostado dura 5 min en línea y brioche es a pedido", "Ciabatta: 1 hr desc., 24 hrs venc. (máx. 6 por bandeja) | Sésamo y Brioche: 6 hrs desc., 5 días venc.; ambos duran 5 min tostados en línea", "Ciabatta: 1 hr desc., 48 hrs venc. (máx. 8 por bandeja) | Sésamo y Brioche: 12 hrs desc., 3 días venc.; sésamo es a pedido y brioche dura 5 min en línea", "Ciabatta: 6 hrs desc., 48 hrs venc. (máx. 6 por bandeja) | Sésamo y Brioche: 6 hrs desc., 5 días venc.; sésamo tostado dura 10 min en línea y brioche es a pedido"], "correct": 0, "explanation": "Pan ciabatta = 1 hr desc., 48 hrs venc., máx. 6 por bandeja. Pan sésamo y brioche = 6 hrs desc., 5 días venc.; pan sésamo tostado dura 5 min en línea, pero el pan brioche es A PEDIDO."}, {"id": 37, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Compara los tiempos de estas salsas frías EN CAVA (no en línea): Santa Fe / Honey Mustard, Ranch / Clásica, Especial / BBQ y Mayonesa / Ketchup / Mostaza.", "options": ["Santa Fe y Honey Mustard: 72 hrs | Ranch y Clásica: 5 días | Especial y BBQ: 7 días | Mayonesa, Ketchup y Mostaza: 10 días", "Santa Fe y Honey Mustard: 48 hrs | Ranch y Clásica: 72 hrs | Especial y BBQ: 7 días | Mayonesa, Ketchup y Mostaza: 10 días", "Santa Fe y Honey Mustard: 72 hrs | Ranch y Clásica: 7 días | Especial y BBQ: 5 días | Mayonesa, Ketchup y Mostaza: 10 días", "Santa Fe y Honey Mustard: 5 días | Ranch y Clásica: 5 días | Especial y BBQ: 10 días | Mayonesa, Ketchup y Mostaza: 7 días"], "correct": 0, "explanation": "Escalera en cava: 72 hrs (Santa Fe, Honey Mustard) -> 5 días (Ranch, Clásica) -> 7 días (Especial, BBQ) -> 10 días (Mayonesa, Ketchup, Mostaza). En línea: Santa Fe, Ranch, Clásica, Especial, BBQ, Mayonesa y Honey Mustard duran 48 hrs; Ketchup y Mostaza duran 10 días en línea."}, {"id": 38, "type": "vf", "category": "Caducidades, PLV y Línea", "question": "VERDADERO O FALSO: La mayonesa dura 10 días en línea, igual que el ketchup y la mostaza.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Caída clásica: la mayonesa dura 10 días SOLO EN CAVA; en línea dura 48 horas (a diferencia de ketchup y mostaza, que sí duran 10 días en cava y en línea)."}, {"id": 39, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "¿Cuál es la regla de bolsas en dispensadores (ketchup, mostaza y mayonesa) y de los portion cups de salsa de queso y mayonesa?", "options": ["Bolsas en dispensadores a 48 hrs; salsa de queso y mayonesa son solo a pedido (al momento de la venta, 2 oz), sin flota de portion cups (portion cups generales: 48 hrs)", "Bolsas en dispensadores a 72 hrs; salsa de queso es a pedido y mayonesa mantiene flota de 24 hrs en línea (portion cups generales: 24 hrs)", "Bolsas en dispensadores a 48 hrs; salsa de queso y mayonesa mantienen flota de 24 hrs en línea y se sirven en portion cups de 1 oz (portion cups generales: 48 hrs)", "Bolsas en dispensadores a 24 hrs; salsa de queso es a pedido (1 oz) y mayonesa es a pedido (2 oz), sin flota de portion cups (portion cups generales: 72 hrs)"], "correct": 0, "explanation": "Bolsas en dispensadores = 48 hrs. Portion cups generales = 48 hrs. Excepción clave: la salsa de queso y la mayonesa son SOLO A PEDIDO (se porcionan al momento de la venta, 2 oz), SIN flota de portion cups."}, {"id": 40, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Ordena de MAYOR a MENOR el tiempo en línea de las 3 salsas calientes y señala sus vencimientos:", "options": ["1. Salsa de queso: 8 hrs (venc. 48 hrs) | 2. Portobello: 6 hrs (desc. 24 hrs, venc. 3 días) | 3. Chili: 5 hrs en vaporera (desc. 24 hrs, venc. 7 días)", "1. Salsa de queso: 8 hrs (venc. 72 hrs) | 2. Portobello: 6 hrs (desc. 12 hrs, venc. 3 días) | 3. Chili: 5 hrs en vaporera (desc. 24 hrs, venc. 5 días)", "1. Portobello: 8 hrs (desc. 24 hrs, venc. 3 días) | 2. Salsa de queso: 6 hrs (venc. 48 hrs) | 3. Chili: 5 hrs en vaporera (desc. 24 hrs, venc. 7 días)", "1. Salsa de queso: 8 hrs (venc. 48 hrs) | 2. Chili: 6 hrs en vaporera (desc. 24 hrs, venc. 7 días) | 3. Portobello: 5 hrs (desc. 24 hrs, venc. 3 días)"], "correct": 0, "explanation": "Regla 8-6-5 en línea: Salsa de queso (8 hrs / venc. 48 hrs) > Portobello (6 hrs / desc. 24 hrs / venc. 3 días) > Chili (5 hrs vaporera / desc. 24 hrs / venc. 7 días)."}, {"id": 41, "type": "vf", "category": "Caducidades, PLV y Línea", "question": "VERDADERO O FALSO: El queso pepperjack requiere 3 días de descongelación, dura 5 días en cava (igual que el americano y mozzarella) y 4 horas en línea.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! El queso pepperjack requiere 3 días de descongelación, pero su vencimiento en cava es de 7 DÍAS (no 5). Americano, mozzarella, suizo/cheddar duran 5 días en cava; todos duran 4 hrs en línea."}, {"id": 42, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Sobre la 'Regla de los 21 días', ¿cuáles son los 4 productos y qué ocurre cuando se porcionan la mantequilla y los conos?", "options": ["Mantequilla abierta, vinagre abierto, helado abierto y conos en caja duran 21 días | Mantequilla porcionada/rodillo: 24 hrs | Conos porcionados/vitrina: 48 hrs", "Mantequilla abierta, vinagre abierto, helado abierto y conos en caja duran 21 días | Mantequilla porcionada/rodillo: 48 hrs | Conos porcionados/vitrina: 24 hrs", "Mantequilla porcionada, vinagre abierto, helado abierto y conos en vitrina duran 21 días | Mantequilla en barra: 7 días | Conos en caja: 14 días", "Mantequilla abierta, vinagre abierto, helado en cámara y conos en caja duran 21 días | Mantequilla porcionada/rodillo: 24 hrs | Conos porcionados/vitrina: 21 días"], "correct": 0, "explanation": "Los 4 productos de 21 días: mantequilla abierta, vinagre abierto, helado abierto (sin PLV) y conos en caja. Versiones porcionadas: mantequilla porcionada/rodillo = 24 hrs; conos porcionados/en vitrina = 48 hrs."}, {"id": 43, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Compara los tiempos de descongelación y retención cocinada de: Carne Angus, Carne Beyond, Chicken Tenders, Fillet de Pollo y Pollo BBQ/Savory.", "options": ["Angus: 24 hrs / 20 min | Beyond: 12 hrs / 30 min | Tenders: 36 hrs / 30 min | Fillet: 48 hrs / 30 min | Pollo BBQ/Savory: 24 hrs / 20 min", "Angus: 24 hrs / 20 min | Beyond: 24 hrs / 20 min | Tenders: 48 hrs / 30 min | Fillet: 36 hrs / 30 min | Pollo BBQ/Savory: 24 hrs / 30 min", "Angus: 12 hrs / 20 min | Beyond: 12 hrs / 20 min | Tenders: 36 hrs / 20 min | Fillet: 48 hrs / 30 min | Pollo BBQ/Savory: 12 hrs / 20 min", "Todos se descongelan 24 hrs y duran 30 min cocinados"], "correct": 0, "explanation": "Todos vencen a los 5 días crudos, pero sus tiempos son distintos: Angus (24 hrs desc. / 20 min coc.), Beyond (12 hrs / 30 min), Tenders (36 hrs / 48 hrs porc. / 30 min), Fillet (48 hrs / 48 hrs porc. / 30 min), Pollo BBQ/Savory (24 hrs / 20 min)."}, {"id": 44, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Compara Verduras preparadas (lechuga, tomate, cebolla), Cilantro, Mix ensalada y Pepinillos/Jalapeños:", "options": ["Verduras: 24 hrs cava / 4 hrs línea | Cilantro: 7 días cava | Mix ensalada: 12 hrs | Pepinillos y jalapeños: 7 días cava / 48 hrs línea (pepinillo en tarro 15 días)", "Verduras: 48 hrs cava / 4 hrs línea | Cilantro: 24 hrs cava | Mix ensalada: 12 hrs | Pepinillos y jalapeños: 5 días cava / 48 hrs línea (pepinillo en tarro 15 días)", "Verduras: 24 hrs cava / 8 hrs línea | Cilantro: 7 días cava | Mix ensalada: 24 hrs | Pepinillos y jalapeños: 7 días cava / 24 hrs línea (pepinillo en tarro 10 días)", "Verduras: 24 hrs cava / 4 hrs línea | Cilantro: 5 días cava | Mix ensalada: 12 hrs | Pepinillos y jalapeños: 7 días cava / 48 hrs línea (pepinillo en tarro 7 días)"], "correct": 0, "explanation": "Verduras preparadas = 24 hrs cava y 4 hrs línea. Cilantro = 7 días cava. Mix ensalada = 12 hrs. Pepinillos y jalapeños = 7 días en cava/cambro, 48 hrs en línea y pepinillo en tarro 15 días."}, {"id": 45, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Sobre Harina, Sal y Pimienta, y Capeado, ¿qué combinación es 100% exacta?", "options": ["Harina: 14 días bodega (bolsa alusada), 7 días cambro tenders (descarte lunes) | Sal y pimienta: 48 hrs (750 g sal + 250 g pimienta) | Capeado: 5 hrs (1500 ml leche fría + 125 ml vinagre blanco)", "Harina: 7 días bodega (bolsa alusada), 14 días cambro tenders (descarte lunes) | Sal y pimienta: 48 hrs (750 g sal + 250 g pimienta) | Capeado: 5 hrs (1500 ml leche fría + 125 ml vinagre blanco)", "Harina: 14 días bodega (bolsa alusada), 7 días cambro tenders (descarte lunes) | Sal y pimienta: 24 hrs (500 g sal + 500 g pimienta) | Capeado: 4 hrs (1500 ml leche fría + 220 ml vinagre blanco)", "Harina: 14 días bodega (bolsa alusada), 7 días cambro tenders (descarte viernes) | Sal y pimienta: 48 hrs (750 g pimienta + 250 g sal) | Capeado: 12 hrs (1000 ml leche fría + 125 ml vinagre blanco)"], "correct": 0, "explanation": "Harina: 14 días bolsa alusada en bodega, 7 días en cambro/porcionada y descarte lunes. Sal y pimienta: 48 hrs (1 kg = 750 g sal + 250 g pimienta). Capeado: 5 hrs (1500 ml leche fría + 125 ml vinagre blanco)."}, {"id": 46, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Sobre Postres y Shake, ¿cuál afirmación tiene TODOS los datos exactos?", "options": ["Galleta chocochip: 6 hrs desc., 3 días vitrina (pre hecha venta rápida: 12 hrs) | Leche y crema: 12 hrs (refri frontal 36°F–41°F) | Oreo: 48 hrs", "Galleta chocochip: 6 hrs desc., 3 días vitrina (pre hecha venta rápida: 24 hrs) | Leche y crema: 12 hrs (refri frontal 36°F–41°F) | Oreo: 24 hrs", "Galleta chocochip: 12 hrs desc., 3 días vitrina (pre hecha venta rápida: 12 hrs) | Leche y crema: 24 hrs (refri frontal 36°F–41°F) | Oreo: 48 hrs", "Galleta chocochip: 6 hrs desc., 5 días vitrina (pre hecha venta rápida: 12 hrs) | Leche y crema: 12 hrs (refri frontal 36°F–41°F) | Oreo: 7 días"], "correct": 0, "explanation": "Galleta chocochip = 6 hrs desc., 3 días en vitrina (pre hecha para venta rápida = 12 hrs); Leche y crema para Shake = 12 hrs en refri frontal (36°F–41°F); Oreo en estación de shake = 48 hrs."}, {"id": 47, "type": "mc", "category": "Caducidades, PLV y Línea", "question": "Compara Bacon Bits, Jamón Pierna y Omelet:", "options": ["Bacon bits: 24 hrs desc. y 14 días venc. | Jamón pierna: 3 días (72 hrs) porcionado y 90 días sellado | Omelet: 6 hrs desc. y 5 días venc.", "Bacon bits: 24 hrs desc. y 7 días venc. | Jamón pierna: 3 días (72 hrs) porcionado y 90 días sellado | Omelet: 12 hrs desc. y 5 días venc.", "Bacon bits: 12 hrs desc. y 14 días venc. | Jamón pierna: 2 días (48 hrs) porcionado y 90 días sellado | Omelet: 6 hrs desc. y 5 días venc.", "Bacon bits: 24 hrs desc. y 14 días venc. | Jamón pierna: 3 días (72 hrs) porcionado y 60 días sellado | Omelet: 6 hrs desc. y 3 días venc."], "correct": 0, "explanation": "Bacon bits = 24 hrs desc. y 14 días vencimiento; Jamón pierna = 3 días (72 hrs) porcionado y 90 días sellado; Omelet = 6 hrs desc., 5 días vencimiento (y temp. interna 160°F)."}, {"id": 48, "type": "vf", "category": "Caducidades, PLV y Línea", "question": "VERDADERO O FALSO: La carne regular y la carne Angus tienen el mismo tiempo de retención cocinadas (20 minutos), mientras que Beyond dura 30 minutos cocinada.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Carne regular y Angus duran 20 min en retención cocinadas (160°F), mientras Beyond dura 30 min cocinada (165°F), igual que tenders, fillet y estrellas."}, {"id": 49, "type": "vf", "category": "Caducidades, PLV y Línea", "question": "VERDADERO O FALSO: Las verduras preparadas (lechuga, tomate y cebolla) duran 4 horas en cava y 24 horas en línea.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! ¡Clásica lectura apurada! Están invertidas: duran 24 horas en cava y 4 horas en línea."}, {"id": 50, "type": "mc", "category": "Temperaturas y Equipos", "question": "Agrupa sin errores las temperaturas internas oficiales (en °F) de cada producto:", "options": ["160°F: Carne regular, Angus y Omelet | 165°F: Beyond, tenders, fillet, estrellas y calentamiento salsas calientes | 140°F: Pollo BBQ/Savory y retención salsas calientes", "160°F: Carne regular y Angus | 165°F: Beyond, tenders, fillet, estrellas, Omelet y calentamiento salsas calientes | 140°F: Pollo BBQ/Savory y retención salsas calientes", "160°F: Carne regular, Angus y Pollo BBQ/Savory | 165°F: Beyond, tenders, fillet, estrellas y Omelet | 140°F: Retención salsas calientes y carnes", "160°F: Carne regular, Angus y Omelet | 165°F: Beyond, tenders, fillet y estrellas | 140°F: Pollo BBQ/Savory, calentamiento y retención salsas calientes"], "correct": 0, "explanation": "¡Ojo con el Pollo BBQ/Savory y el Omelet! 160°F = carne regular, Angus y omelet; 165°F = Beyond, tenders, fillet, estrellas y calentamiento de salsas calientes; 140°F = Pollo BBQ/Savory y retención de salsas calientes."}, {"id": 51, "type": "mc", "category": "Temperaturas y Equipos", "question": "¿Cuál es el rango normal de operación del Broiler y cómo se realiza su calibración?", "options": ["Operación: 700°F a 750°F | Calibración: ajustar a 1000°F durante 60 minutos sin cocinar", "Operación: 475°F a 500°F | Calibración: ajustar a 750°F durante 60 minutos sin cocinar", "Operación: 700°F a 750°F | Calibración: ajustar a 1000°F durante 30 minutos sin cocinar", "Operación: 700°F a 750°F | Calibración: ajustar a 900°F durante 60 minutos cocinando carne"], "correct": 0, "explanation": "Broiler: 700°F a 750°F en trabajo normal; para calibrarlo se ajusta a 1000°F durante 60 minutos SIN cocinar."}, {"id": 52, "type": "mc", "category": "Temperaturas y Equipos", "question": "Asocia correctamente las temperaturas de estos 4 equipos: Platina del pan, Vaporera (Steamer), Holding (Prince Castle) y Center (Merco).", "options": ["Platina: 475°F a 500°F | Vaporera: 180°F a 200°F | Holding: 225°F | Center: 110°F", "Platina: 475°F a 500°F | Vaporera: 225°F | Holding: 180°F a 200°F | Center: 110°F", "Platina: 350°F a 400°F | Vaporera: 180°F a 200°F | Holding: 225°F | Center: 140°F", "Platina: 475°F a 500°F | Vaporera: 140°F a 165°F | Holding: 225°F | Center: 110°F"], "correct": 0, "explanation": "No inviertas Holding y Vaporera: Platina del pan = 475°F a 500°F; Vaporera (Steamer) = 180°F a 200°F; Holding / Prince Castle = 225°F; Center (Merco) = 110°F."}, {"id": 53, "type": "vf", "category": "Temperaturas y Equipos", "question": "VERDADERO O FALSO: Si el termómetro de la freidora marca 346°F, está dentro de estándar porque su rango aceptable es de 345°F a 355°F.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! La freidora trabaja a 350°F ± 5°F, es decir, entre 345°F y 355°F."}, {"id": 54, "type": "mc", "category": "Temperaturas y Equipos", "question": "¿Cuáles son los rangos oficiales de Refrigeración, Congelación y Zona de Riesgo (peligro)?", "options": ["Refrigeración: 36°F a 41°F | Congelación: 0°F a 10°F | Zona de riesgo: 41°F a 140°F", "Refrigeración: 32°F a 40°F | Congelación: -10°F a 0°F | Zona de riesgo: 40°F a 145°F", "Refrigeración: 36°F a 45°F | Congelación: 0°F a 10°F | Zona de riesgo: 45°F a 140°F", "Refrigeración: 36°F a 41°F | Congelación: 0°F a 10°F | Zona de riesgo: 41°F a 165°F"], "correct": 0, "explanation": "Refrigeración = 36°F a 41°F; Congelación = 0°F a 10°F; Zona de riesgo (peligro) = 41°F a 140°F."}, {"id": 55, "type": "mc", "category": "Temperaturas y Equipos", "question": "¿Cuál es la duración y concentración oficial del sanitizante en atomizador, recipientes rojos y estación de tenders?", "options": ["Atomizador: 12 hrs | Recipientes rojos: 4 hrs | Estación tenders: 2 hrs | Concentración: 100 a 200 PPM", "Atomizador: 4 hrs | Recipientes rojos: 12 hrs | Estación tenders: 2 hrs | Concentración: 100 a 200 PPM", "Atomizador: 12 hrs | Recipientes rojos: 4 hrs | Estación tenders: 4 hrs | Concentración: 50 a 100 PPM", "Atomizador: 24 hrs | Recipientes rojos: 4 hrs | Estación tenders: 2 hrs | Concentración: 200 a 400 PPM"], "correct": 0, "explanation": "Sanitizante siempre entre 100 y 200 PPM: Atomizador = 12 hrs, Recipientes rojos = 4 hrs, Estación de tenders = 2 hrs."}, {"id": 56, "type": "mc", "category": "Temperaturas y Equipos", "question": "Al calentar cualquier salsa caliente en microondas, ¿cómo se realiza el calentamiento, cuál es el tiempo mínimo y la temperatura objetivo?", "options": ["Al menos 3 minutos en intervalos de 1 minuto (1 min -> revolver -> 1 min -> revolver -> 1 min); objetivo de temperatura 165°F (retención posterior en línea: 140°F)", "Al menos 3 minutos en intervalos de 1 minuto (1 min -> revolver -> 1 min -> revolver -> 1 min); objetivo de temperatura 140°F (retención posterior en línea: 165°F)", "Al menos 2 minutos en intervalos de 1 minuto (1 min -> revolver -> 1 min); objetivo de temperatura 165°F (retención posterior en línea: 140°F)", "Al menos 3 minutos continuos sin abrir ni revolver; objetivo de temperatura 165°F (retención posterior en línea: 140°F)"], "correct": 0, "explanation": "Todas las salsas calientes se calientan en microondas por al menos 3 minutos haciendo 1 minuto -> revolver -> 1 minuto -> revolver -> 1 minuto, con objetivo de 165°F; luego su temperatura de retención en línea es 140°F."}, {"id": 57, "type": "mc", "category": "Temperaturas y Equipos", "question": "¿Cuánto tiempo antes debe tomar temperatura el queso antes de su uso, cuánto tardan en tomar temperatura las verduras en invierno y cada cuánto se limpian los dispensadores?", "options": ["Queso: al menos 2 horas antes | Verduras en invierno: 2 horas | Dispensadores: cada 4 horas", "Queso: al menos 4 horas antes | Verduras en invierno: 2 horas | Dispensadores: una vez por turno", "Queso: al menos 2 horas antes | Verduras en invierno: 1 hora | Dispensadores: cada 8 horas", "Queso: al menos 1 hora antes | Verduras en invierno: 4 horas | Dispensadores: cada 2 horas"], "correct": 0, "explanation": "Reglas fijas de operación: el queso toma temperatura al menos 2 horas antes de su uso, en invierno las verduras toman temperatura en 2 horas y los dispensadores se limpian cada 4 horas fijo."}, {"id": 58, "type": "vf", "category": "Temperaturas y Equipos", "question": "VERDADERO O FALSO: Como el Pollo BBQ / Savory es pollo, su temperatura interna obligatoria es 165°F, igual que los Chicken Tenders y el Fillet.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Trampa súper común: los Chicken Tenders, Fillet y Estrellas van a 165°F, pero el Pollo BBQ / Pollo Savory tiene temperatura interna oficial de 140°F (y 20 min cocinado)."}, {"id": 59, "type": "mc", "category": "Temperaturas y Equipos", "question": "Mides con termómetro una carne Angus recién salida del broiler y marca 157°F, y una carne Beyond marca 162°F. ¿Alguna de las dos cumple el estándar?", "options": ["Ninguna cumple: ambas están por debajo de su temperatura mínima", "Solo Beyond cumple: superó su temperatura mínima obligatoria", "Solo Angus cumple: superó su temperatura mínima obligatoria", "Ambas cumplen: las dos están sobre el estándar oficial"], "correct": 0, "explanation": "Ninguna cumple: Carne regular y Angus exigen 160°F, y Beyond exige 165°F."}, {"id": 60, "type": "vf", "category": "Temperaturas y Equipos", "question": "VERDADERO O FALSO: El Center (Merco) trabaja a 225°F y el Holding (Prince Castle) trabaja a 110°F.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Están invertidos: Holding / Prince Castle = 225°F y Center (Merco) = 110°F."}, {"id": 61, "type": "mc", "category": "Temperaturas y Equipos", "question": "Si una cava de refrigeración marca 44°F durante una revisión, ¿en qué zona se encuentran los alimentos que guarda?", "options": ["En la Zona de Riesgo / Peligro, fuera del rango de refrigeración", "Dentro del rango aceptable de refrigeración", "En zona segura mientras no supere el límite de línea", "Solo es riesgo si se trata de carne congelada"], "correct": 0, "explanation": "El rango de refrigeración es 36°F a 41°F. Por encima de 41°F ya entra en la Zona de Riesgo (41°F a 140°F) y constituye una deficiencia de manejo de productos."}, {"id": 62, "type": "vf", "category": "Temperaturas y Equipos", "question": "VERDADERO O FALSO: El sanitizante de la estación de tenders debe cambiarse cada 2 horas, mientras que el de los recipientes rojos dura 4 horas y el del atomizador dura 12 horas.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Estación tenders = 2 hrs, recipientes rojos = 4 hrs, atomizador = 12 hrs (todos con concentración de 100 a 200 PPM)."}, {"id": 63, "type": "mc", "category": "Temperaturas y Equipos", "question": "¿Cuál de estos productos tiene una temperatura interna oficial de 160°F?", "options": ["Omelet, carne regular y carne Angus", "Omelet, carne Beyond y estrellas de pollo", "Pollo BBQ, carne regular y carne Angus", "Chicken Tenders, Fillet y carne Angus"], "correct": 0, "explanation": "Los 3 productos con temperatura interna de 160°F son: carne regular, carne Angus y omelet."}, {"id": 64, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "¿Cuánto pesa la carne Angus, qué pan usa la línea Big Angus y cuáles son los aderezos exactos de la Original Big Angus?", "options": ["Carne Angus 1/3 lb, pan brioche; 0.30 oz mayo (corona y base), 0.33 oz ketchup en espiral y 0.12 oz mostaza en 'Z'", "Carne Angus 1/4 lb, pan brioche; 0.30 oz mayo (corona y base), 0.20 oz ketchup en círculo y 0.12 oz mostaza en 'Z'", "Carne Angus 1/3 lb, pan sésamo; 0.30 oz mayo (solo corona), 0.62 oz salsa especial y 0.12 oz mostaza en 'Z'", "Carne Angus 1/3 lb, pan brioche; 0.50 oz mayo (corona y base), 0.33 oz ketchup en espiral y 0.20 oz mostaza en 'Z'"], "correct": 0, "explanation": "Línea Big Angus: carne Angus 1/3 lb y pan brioche. Original Big Angus = 0.30 oz mayo en corona y base, 0.33 oz ketchup en espiral, 0.12 oz mostaza en 'Z', 1 queso americano, 3 aros cebolla morada, 2 tomates, 2 hojas lechuga y 3 pepinillos."}, {"id": 65, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "Compara Portobello Mushroom (Big Angus) y Portobello Swiss: ¿cuánta salsa portobello lleva cada una y qué ingredientes las diferencian?", "options": ["Portobello Mushroom (Big Angus): 1.5 oz salsa portobello, 1 queso mozzarella, carne Angus 1/3 lb, cebolla morada, tomate, lechuga y 0.30 oz mayo en base | Portobello Swiss: 1 oz salsa portobello, queso suizo y mayonesa arriba y abajo, sin verduras", "Portobello Mushroom (Big Angus): 1 oz salsa portobello, 1 queso mozzarella, carne Angus 1/3 lb, cebolla morada, tomate, lechuga y 0.30 oz mayo en base | Portobello Swiss: 1.5 oz salsa portobello, queso suizo y mayonesa arriba y abajo, sin verduras", "Portobello Mushroom (Big Angus): 1.5 oz salsa portobello, 1 queso suizo, carne Angus 1/3 lb, cebolla morada, tomate, lechuga y 0.30 oz mayo en base | Portobello Swiss: 1 oz salsa portobello, queso mozzarella y mayonesa arriba y abajo, sin verduras", "Portobello Mushroom (Big Angus): 1.5 oz salsa portobello, 1 queso mozzarella, carne Angus 1/3 lb, cebolla morada y tomate (sin lechuga) | Portobello Swiss: 1 oz salsa portobello, queso suizo y mayonesa arriba y abajo, sin verduras"], "correct": 0, "explanation": "¡Doble detalle clave! La Portobello Mushroom (Big Angus) lleva 1.5 oz salsa portobello, pan brioche, 1 queso mozzarella, carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates, lechuga y 0.30 oz mayo en base. La Portobello Swiss lleva 1 oz salsa portobello, solo mayonesa arriba y abajo y queso suizo, nada más (sin verduras)."}, {"id": 66, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "En la Low Carb Big Angus, ¿qué cambia respecto al ketchup y cuántas hojas de lechuga reemplazan el pan?", "options": ["Lleva 0.20 oz ketchup en círculo (no 0.33 oz en espiral), 0.12 oz mostaza en 'Z', 0.30 oz mayo, y 2 hojas de lechuga en corona + 2 hojas en base", "Lleva 0.20 oz ketchup en espiral (no 0.33 oz en círculo), 0.12 oz mostaza en 'Z', 0.30 oz mayo, y 2 hojas de lechuga en corona + 2 hojas en base", "Lleva 0.20 oz ketchup en círculo (no 0.33 oz en espiral), 0.12 oz mostaza en 'Z', 0.30 oz mayo, y 1 hoja de lechuga en corona + 1 hoja en base", "Lleva 0.33 oz ketchup en círculo (no 0.20 oz en espiral), 0.12 oz mostaza en 'Z', 0.30 oz mayo, y 2 hojas de lechuga en corona + 2 hojas en base"], "correct": 0, "explanation": "Low Carb Big Angus: Corona 2 hojas lechuga, 3 aros cebolla, 2 tomates, 3 pepinillos, 1 queso americano, 0.12 oz mostaza en 'Z', 0.20 oz ketchup EN CÍRCULO, 0.30 oz mayo, 1 carne Angus 1/3 lb, base 2 hojas lechuga."}, {"id": 67, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "Compara Guacamole Bacon e Italiana Big Angus en cuchara, aderezo y queso:", "options": ["Guacamole Bacon: 2 cuch. #60 guacamole, 0.50 oz Santa Fe (corona y base), 1 queso pepperjack y 2 tocino | Italiana: 2 cuch. #30 palta, 0.30 oz mayo (corona y base), 2 tomates y sin queso", "Guacamole Bacon: 2 cuch. #30 guacamole, 0.50 oz Santa Fe (corona y base), 1 queso pepperjack y 2 tocino | Italiana: 2 cuch. #60 palta, 0.30 oz mayo (corona y base), 2 tomates y sin queso", "Guacamole Bacon: 2 cuch. #60 guacamole, 0.50 oz Santa Fe (corona y base), 1 queso americano y 2 tocino | Italiana: 2 cuch. #30 palta, 0.30 oz mayo (corona y base), 2 tomates y 1 queso americano", "Guacamole Bacon: 2 cuch. #60 guacamole, 0.30 oz Santa Fe (corona y base), 1 queso pepperjack y 2 tocino | Italiana: 2 cuch. #30 palta, 0.50 oz mayo (corona y base), 2 tomates y sin queso"], "correct": 0, "explanation": "¡No cruces las cucharas! Guacamole Bacon = 2 cuch. #60 guacamole + 0.50 oz Santa Fe + 2 tocino + 1 pepperjack + cebolla/tomate/lechuga. Italiana Big Angus = 2 cuch. #30 palta + 0.30 oz mayo (corona y base) + 2 tomates + carne Angus (sin queso, cebolla, lechuga ni pepinillos)."}, {"id": 68, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "¿Cuál es la receta exacta de la Jalapeño Big Angus?", "options": ["Pan brioche, 0.50 oz salsa Santa Fe (corona y base), 1 cuch. transparente 10\" jalapeños, 1 queso pepperjack, 1 carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates y 2 hojas lechuga", "Pan brioche, 0.50 oz salsa Santa Fe (corona y base), 1 cuch. perforada 1 oz jalapeños, 1 queso pepperjack, 1 carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates y 2 hojas lechuga", "Pan brioche, 0.30 oz salsa Santa Fe (corona y base), 1 cuch. transparente 10\" jalapeños, 1 queso americano, 1 carne Angus 1/3 lb, 2 aros cebolla morada, 2 tomates y 2 hojas lechuga", "Pan sésamo, 0.50 oz salsa Santa Fe (corona y base), 1 cuch. transparente 10\" jalapeños, 1 queso pepperjack, 1 carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates y 2 hojas lechuga"], "correct": 0, "explanation": "Jalapeño Big Angus = pan brioche, 0.50 oz salsa Santa Fe (corona y base), 1 cuch. transparente 10\" jalapeños, 1 queso pepperjack, 1 carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates y 2 hojas lechuga."}, {"id": 69, "type": "vf", "category": "Línea Big Angus (+ Oz)", "question": "VERDADERO O FALSO: La Western Bacon Big Angus lleva 0.50 oz de salsa BBQ en corona y base, 2 tiras de tocino, 1 queso americano, 1 carne Angus 1/3 lb y 3 aros de cebolla.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Casi todo era correcto excepto los aros: lleva 2 AROS DE CEBOLLA (no 3)."}, {"id": 70, "type": "vf", "category": "Línea Big Angus (+ Oz)", "question": "VERDADERO O FALSO: La Italiana Big Angus lleva 1 queso americano y 2 hojas de lechuga además de la palta y los 2 tomates.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! La Italiana Big Angus NO lleva queso ni lechuga: solo pan brioche, 0.30 oz mayo en corona y base, 2 cuch. #30 palta, 2 tomates y 1 carne Angus 1/3 lb."}, {"id": 71, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "¿Cuál de las siguientes parejas de hamburguesas Big Angus lleva 0.50 oz de salsa Santa Fe y 1 queso pepperjack?", "options": ["Guacamole Bacon y Jalapeño Big Angus", "Portobello Mushroom y Jalapeño Big Angus", "Guacamole Bacon y Western Bacon Big Angus", "Original Big Angus y Guacamole Bacon"], "correct": 0, "explanation": "Guacamole Bacon y Jalapeño Big Angus comparten pan brioche, 0.50 oz salsa Santa Fe (corona y base), 1 queso pepperjack, 1 carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates y 2 hojas lechuga."}, {"id": 72, "type": "mc", "category": "Línea Big Angus (+ Oz)", "question": "¿Qué diferencia a la Doble Original Big Angus de la Original Big Angus?", "options": ["Es igual a la Original Big Angus, pero con 2 quesos americanos y 2 carnes Angus 1/3 lb intercaladas", "Es igual a la Original Big Angus, pero con 2 carnes Angus 1/3 lb intercaladas y 1 solo queso americano", "Es igual a la Original Big Angus, pero con 2 quesos americanos, 2 carnes Angus 1/3 lb y doble salsa ketchup/mostaza", "Es igual a la Original Big Angus, pero reemplaza los 3 pepinillos por 2 aros de cebolla morada y 2 carnes Angus 1/3 lb"], "correct": 0, "explanation": "La Doble Original Big Angus mantiene exactamente los mismos aderezos y verduras, sumando 2 quesos americanos y 2 carnes Angus 1/3 lb intercaladas."}, {"id": 73, "type": "vf", "category": "Línea Big Angus (+ Oz)", "question": "VERDADERO O FALSO: La Portobello Mushroom (Big Angus) lleva 0.30 oz de mayonesa en la base, 1 queso mozzarella y NO lleva lechuga.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! La Portobello Mushroom (Big Angus) SÍ lleva lechuga (corona pan brioche, 1.5 oz salsa portobello, 1 queso mozzarella, 1 carne Angus 1/3 lb, 3 aros cebolla morada, 2 tomates, lechuga, 0.30 oz mayo en base y base pan brioche). La que NO lleva verduras es la Portobello Swiss (solo salsa portobello 1 oz, mayonesa arriba y abajo y queso suizo)."}, {"id": 74, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "Compara Famous Star y Big Carl: ¿cuál es la diferencia exacta en sus salsas, carnes y verduras?", "options": ["Famous Star: 0.62 oz salsa especial + 0.30 oz mayo por pan, 1 carne, 1 queso, cebolla, tomate, lechuga y pepinillos | Big Carl: 0.60 oz salsa clásica (corona y base), 2 carnes, 2 quesos y solo 2 hojas de lechuga", "Famous Star: 0.60 oz salsa especial + 0.30 oz mayo por pan, 1 carne, 1 queso, cebolla, tomate, lechuga y pepinillos | Big Carl: 0.62 oz salsa clásica (corona y base), 2 carnes, 2 quesos y solo 2 hojas de lechuga", "Famous Star: 0.62 oz salsa especial + 0.30 oz mayo por pan, 1 carne, 1 queso, cebolla, tomate, lechuga y pepinillos | Big Carl: 0.60 oz salsa clásica (corona y base), 2 carnes, 1 queso y 2 hojas de lechuga + tomate", "Famous Star: 0.62 oz salsa clásica + 0.30 oz mayo por pan, 1 carne, 1 queso, cebolla, tomate, lechuga y pepinillos | Big Carl: 0.60 oz salsa especial (corona y base), 2 carnes, 2 quesos y solo 2 hojas de lechuga"], "correct": 0, "explanation": "¡Ojo con 0.62 vs 0.60! Famous Star = 0.62 oz salsa especial + 0.30 oz mayo (corona y base) + 3 cebolla + 2 tomates + 2 lechugas + 3 pepinillos. Big Carl = 0.60 oz salsa clásica (corona y base) + 2 quesos americanos + 2 carnes regulares + SOLO 2 hojas lechuga."}, {"id": 75, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "Compara Big Cheese Burger y Star Pals: ¿qué diferencias tienen en ketchup, cebolla y pepinillos?", "options": ["Big Cheese Burger: 0.33 oz ketchup en espiral en corona y base, 0.12 oz mostaza en 'Z', 3 aros cebolla y 3 pepinillos | Star Pals: 0.33 oz ketchup en espiral solo en corona, 0.12 oz mostaza en 'Z', 2 pepinillos y sin cebolla", "Big Cheese Burger: 0.33 oz ketchup en espiral solo en corona, 0.12 oz mostaza en 'Z', 3 aros cebolla y 3 pepinillos | Star Pals: 0.33 oz ketchup en espiral en corona y base, 0.12 oz mostaza en 'Z', 2 pepinillos y sin cebolla", "Big Cheese Burger: 0.33 oz ketchup en espiral en corona y base, 0.12 oz mostaza en 'Z', 2 aros cebolla y 3 pepinillos | Star Pals: 0.33 oz ketchup en espiral solo en corona, 0.12 oz mostaza en 'Z', 3 pepinillos y sin cebolla", "Big Cheese Burger: 0.33 oz ketchup en espiral en corona y base, 0.12 oz mostaza en 'Z', 3 aros cebolla y 2 pepinillos | Star Pals: 0.33 oz ketchup en espiral solo en corona, 0.12 oz mostaza en 'Z', 2 pepinillos y 1 aro cebolla"], "correct": 0, "explanation": "Big Cheese Burger = ketchup en espiral en corona Y base, mostaza en 'Z', 3 aros cebolla y 3 pepinillos. Star Pals = ketchup en espiral en corona, mostaza en 'Z' y 2 pepinillos (sin cebolla ni ketchup en base)."}, {"id": 76, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "¿Cuál es la receta oficial del Bacon Swiss Chicken Sandwich?", "options": ["Pan brioche, 0.40 oz salsa ranch (corona y base), 2 tiras tocino, 1 queso mozzarella, 1 pechuga pollo empanizado, 2 tomates y 2 hojas lechuga", "Pan brioche, 0.40 oz salsa ranch (corona y base), 2 tiras tocino, 1 queso suizo, 1 pechuga pollo empanizado, 2 tomates y 2 hojas lechuga", "Pan regular, 0.25 oz mayo (corona y base), 2 tiras tocino, 1 queso mozzarella, 1 pechuga pollo asada, 2 tomates y 2 hojas lechuga", "Pan brioche, 0.30 oz mayo (solo corona), 2 tiras tocino, 1 queso suizo, 1 pechuga pollo asada, 2 tomates y 2 hojas lechuga"], "correct": 0, "explanation": "¡Clásica trampa del nombre! Aunque se llama 'Bacon Swiss', lleva 1 queso MOZZARELLA, 0.40 oz salsa ranch en corona y base, 2 tiras tocino y 1 pechuga empanizada."}, {"id": 77, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "Compara Chicken Club Sandwich y Chicken Fillet Sandwich en onzas de mayonesa, pechuga y queso:", "options": ["Chicken Club: 0.25 oz mayo (corona y base), pechuga asada, 1 queso mozzarella y 2 tocino | Chicken Fillet: 0.30 oz mayo (corona y base), pechuga empanizada, sin queso ni tocino", "Chicken Club: 0.30 oz mayo (corona y base), pechuga asada, 1 queso mozzarella y 2 tocino | Chicken Fillet: 0.25 oz mayo (corona y base), pechuga empanizada, sin queso ni tocino", "Chicken Club: 0.25 oz mayo (corona y base), pechuga empanizada, 1 queso mozzarella y 2 tocino | Chicken Fillet: 0.30 oz mayo (corona y base), pechuga asada, sin queso ni tocino", "Chicken Club: 0.25 oz mayo (corona y base), pechuga asada, 1 queso americano y 2 tocino | Chicken Fillet: 0.30 oz mayo (corona y base), pechuga empanizada, 1 queso mozzarella"], "correct": 0, "explanation": "Atención al 0.25 oz: Chicken Club es el que lleva 0.25 oz mayo por pan, 2 tocino, 1 queso mozzarella y pechuga ASADA. Chicken Fillet lleva 0.30 oz mayo por pan y pechuga EMPANIZADA (sin queso ni tocino)."}, {"id": 78, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "¿Cuál es la receta exacta del Pollo BBQ & Palta?", "options": ["Pan ciabatta con mantequilla tostado en broiler, 0.60 oz mayo, mitad pechuga pollo BBQ en trozos (8 a 12 piezas de 1 cm) y 1 oz de palta", "Pan ciabatta con mantequilla tostado en broiler, 0.30 oz mayo (corona y talón), mitad pechuga pollo BBQ en trozos (8 a 12 piezas de 1 cm) y 2 cuch. #30 palta", "Pan ciabatta seco tostado en platina, 0.50 oz salsa BBQ, 1 pechuga entera de pollo BBQ (entera, sin cortar) y 2 oz de palta", "Pan brioche tostado, 0.60 oz mayo, mitad pechuga pollo BBQ en trozos (4 a 6 piezas de 2 cm) y 1 oz de palta"], "correct": 0, "explanation": "Pollo BBQ & Palta lleva pan ciabatta con mantequilla tostado en broiler, 0.60 oz MAYONESA (no salsa BBQ), mitad pechuga pollo BBQ en 8 a 12 piezas de 1 cm y 1 oz de palta."}, {"id": 79, "type": "vf", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "VERDADERO O FALSO: El BBQ Chicken Sandwich lleva 0.50 oz de salsa BBQ, 1 pechuga de pollo empanizada, 2 tomates y 2 hojas de lechuga.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! El BBQ Chicken Sandwich lleva 1 pechuga de pollo ASADA (no empanizada), más 0.50 oz salsa BBQ, 2 tomates y 2 hojas de lechuga."}, {"id": 80, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "Respecto a los sándwiches de Desayuno y su empaque, ¿cuál alternativa es COMPLETAMENTE correcta?", "options": ["Los con palta llevan 1 oz palta; Palta, Jamón & Queso lleva queso americano; Omelete & Bacon lleva 2 tiras tocino en X; empaque local: collar wrap + basket, para llevar/delivery: collar wrap + caja grande", "Los con palta llevan 2 oz palta; Palta, Jamón & Queso lleva queso americano; Omelete & Bacon lleva 2 tiras tocino en X; empaque local: collar wrap + basket, para llevar/delivery: collar wrap + caja grande", "Los con palta llevan 1 oz palta; Palta, Jamón & Queso lleva queso mozzarella; Omelete & Bacon lleva 2 tiras paralelas; empaque local: collar wrap + basket, para llevar/delivery: collar wrap + caja grande", "Los con palta llevan 1 oz palta; Palta, Jamón & Queso lleva queso americano; Omelete & Bacon lleva 2 tiras tocino en X; empaque local: collar wrap + caja grande, para llevar/delivery: collar wrap + basket"], "correct": 0, "explanation": "Desayunos: 1 oz palta; Palta, Jamón & Queso = queso americano; Omelete & Bacon = 2 tiras tocino en X; Empaque: collar wrap + basket en local, collar wrap + caja grande para llevar/delivery."}, {"id": 81, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "¿Qué lleva exactamente una Doble Western Bacon regular?", "options": ["Pan regular, 0.50 oz salsa BBQ (corona y base), 2 tiras tocino, 2 quesos americanos y 2 carnes regulares intercaladas, 2 aros de cebolla", "Pan regular, 0.50 oz salsa BBQ (corona y base), 4 tiras tocino, 2 quesos americanos y 2 carnes regulares intercaladas, 4 aros de cebolla", "Pan brioche, 0.50 oz salsa BBQ (corona y base), 2 tiras tocino, 2 quesos americanos y 2 carnes regulares intercaladas, 2 aros de cebolla", "Pan regular, 0.30 oz salsa BBQ (solo corona), 2 tiras tocino, 2 quesos americanos y 2 carnes regulares intercaladas, 3 aros de cebolla"], "correct": 0, "explanation": "La Doble Western Bacon regular mantiene 2 tiras tocino, 2 aros de cebolla y 0.50 oz BBQ en corona y base; solo duplica a 2 quesos americanos y 2 carnes regulares intercaladas."}, {"id": 82, "type": "vf", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "VERDADERO O FALSO: La Super Star es igual a la Famous Star, pero con 2 quesos americanos y 2 carnes regulares intercaladas.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Super Star = igual a Famous Star (pan regular, 0.30 oz mayo por pan, 0.62 oz salsa especial, 3 cebolla, 2 tomates, 2 lechugas, 3 pepinillos), con 2 quesos americanos y 2 carnes regulares intercaladas."}, {"id": 83, "type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "¿Cuántos pepinillos lleva cada una de estas hamburguesas: Famous Star, Big Cheese Burger, Star Pals y Big Carl?", "options": ["Famous Star: 3 | Big Cheese Burger: 3 | Star Pals: 2 | Big Carl: 0", "Famous Star: 3 | Big Cheese Burger: 2 | Star Pals: 2 | Big Carl: 3", "Famous Star: 3 | Big Cheese Burger: 3 | Star Pals: 3 | Big Carl: 0", "Famous Star: 2 | Big Cheese Burger: 3 | Star Pals: 2 | Big Carl: 2"], "correct": 0, "explanation": "Fíjate bien: Famous Star = 3 pepinillos, Big Cheese Burger = 3 pepinillos, Star Pals = 2 pepinillos, Big Carl = NO lleva pepinillos (solo 2 hojas de lechuga)."}, {"id": 84, "type": "vf", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "VERDADERO O FALSO: En la Doble Big Cheese Burger se mantiene el ketchup en espiral (0.33 oz) tanto en la corona como en la base.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! La Doble Big Cheese Burger es igual a la Big Cheese Burger (0.33 oz ketchup en espiral en corona y base, 0.12 oz mostaza en 'Z', 3 cebolla, 3 pepinillos), pero con 2 quesos americanos y 2 carnes regulares intercaladas."}, {"id": 85, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "Compara Papas Regulares y Papas Crisscut en tiempo de cocción, retención cocinadas y peso de porción:", "options": ["Ambas se fríen 2:30 min | Regulares: 30 min crudas encestadas, 7 min cocinadas (5.2 oz grandes/regulares, 3.2 oz medianas) | Crisscut: 15 min cocinadas (4.6 oz)", "Ambas se fríen 2:30 min | Regulares: 20 min crudas encestadas, 7 min cocinadas (5.2 oz grandes/regulares, 3.2 oz medianas) | Crisscut: 15 min cocinadas (4.6 oz)", "Ambas se fríen 2:30 min | Regulares: 30 min crudas encestadas, 10 min cocinadas (5.2 oz grandes/regulares, 3.2 oz medianas) | Crisscut: 15 min cocinadas (4.6 oz)", "Ambas se fríen 2:30 min | Regulares: 30 min crudas encestadas, 7 min cocinadas (4.6 oz grandes/regulares, 3.2 oz medianas) | Crisscut: 10 min cocinadas (5.2 oz)"], "correct": 0, "explanation": "Ambas se cocinan 2:30 min, pero difieren en retención y peso: Regulares = 30 min crudas encestadas, 7 min cocinadas, 5.2 oz grandes/regulares y 3.2 oz medianas. Crisscut = 15 min cocinadas y 4.6 oz."}, {"id": 86, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "¿Cuáles son las medidas exactas de las Bacon Cheese Fries (cheddar con tocino)?", "options": ["7 oz papas fritas, 2 oz salsa de queso y 1 cuch. transparente 10\" de bacon bits (0.53 oz) esparcido", "5.2 oz papas fritas, 2 oz salsa de queso y 1 cuch. transparente 10\" de bacon bits (0.53 oz) esparcido", "7 oz papas fritas, 3 oz salsa de queso y 1 cuch. transparente 10\" de bacon bits (0.53 oz) esparcido", "7 oz papas fritas, 2 oz salsa de queso y 1 cuch. transparente 15\" de bacon bits (0.30 oz) esparcido"], "correct": 0, "explanation": "Bacon Cheese Fries = 7 oz papas fritas + 2 oz salsa de queso + 1 cuch. transparente 10\" de bacon bits (0.53 oz) esparcido."}, {"id": 87, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "¿Cuáles son las medidas exactas de las Chili Cheese Fries?", "options": ["7 oz papas fritas, 3 oz salsa chili y 1 cuch. transparente 10\" de queso mix (1 oz) esparcido", "7 oz papas fritas, 2 oz salsa chili y 1 cuch. transparente 10\" de queso mix (1 oz) esparcido", "5.2 oz papas fritas, 3 oz salsa chili y 1 cuch. transparente 15\" de queso mix (1 oz) esparcido", "7 oz papas fritas, 3 oz salsa chili y 1 cuch. transparente 10\" de queso mix (0.53 oz) esparcido"], "correct": 0, "explanation": "Chili Cheese Fries = 7 oz de papas fritas + 3 oz de salsa chili + 1 cuch. transparente 10\" de queso mix (1 oz) esparcido."}, {"id": 88, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "¿Cuál es la duración en refri de fritos, cocción, temperatura interna y retención de Estrellas de Pollo y Empanadas de Queso?", "options": ["Estrellas: 48 hrs refri fritos, 2:30 min cocción, 165°F, 30 min cocinadas | Empanadas: 48 hrs refri fritos, 2:00 min cocción, 10 min cocinadas", "Estrellas: 24 hrs refri fritos, 2:00 min cocción, 160°F, 15 min cocinadas | Empanadas: 48 hrs refri fritos, 2:30 min, 15 min cocinadas", "Ambas se cocinan 2:00 min y duran 10 min cocinadas", "Estrellas: 48 hrs refri fritos, 3:30 min cocción, 165°F, 30 min cocinadas | Empanadas: 24 hrs refri fritos, 2:00 min, 10 min cocinadas"], "correct": 0, "explanation": "Estrellas de pollo = 48 hrs en refri de fritos, 2:30 min cocción, 165°F interna y 30 min cocinadas. Empanadas de queso = 48 hrs porcionadas/refri fritos, 2:00 min cocción y 10 min cocinadas."}, {"id": 89, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "¿Cuántas unidades o piezas lleva una porción de Aros de cebolla, Empanadas de queso y Chicken Tenders?", "options": ["Aros de cebolla: 8 a 10 unidades | Empanadas de queso: 4 unidades | Chicken Tenders: 3 o 5 piezas", "Aros de cebolla: 6 a 8 unidades | Empanadas de queso: 4 unidades | Chicken Tenders: 3 o 6 piezas", "Aros de cebolla: 8 a 10 unidades | Empanadas de queso: 5 unidades | Chicken Tenders: 3 o 5 piezas", "Aros de cebolla: 8 a 10 unidades | Empanadas de queso: 3 unidades | Chicken Tenders: 4 o 6 piezas"], "correct": 0, "explanation": "Porciones oficiales: Aros de cebolla = 8 a 10 unidades (dependiendo del tamaño), Empanadas de queso = 4 unidades, Chicken Tenders = 3 o 5 piezas."}, {"id": 90, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "¿Cuáles son las cantidades exactas de un Ice Cream Shake?", "options": ["8 oz helado + 7.5 oz leche semidescremada (hasta la primera línea del vaso) + 1.3 oz crema batida", "7.5 oz helado + 8 oz leche semidescremada (hasta la primera línea del vaso) + 1.3 oz crema batida", "8 oz helado + 6 oz leche semidescremada (hasta la última línea del vaso) + 1.3 oz crema batida", "8 oz helado + 6 oz leche entera (hasta la primera línea del vaso) + 1.5 oz crema batida"], "correct": 0, "explanation": "Ice Cream Shake = 8 oz helado + 7.5 oz leche semidescremada (hasta la primera línea del vaso) + 1.3 oz crema batida."}, {"id": 91, "type": "vf", "category": "Fritos, Porciones y Shake", "question": "VERDADERO O FALSO: Las empanadas de queso y los aros de cebolla comparten exactamente el mismo tiempo de cocción (2:00 min) y la misma retención cocinados (10 min).", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Ambos se fríen por 2:00 minutos y tienen una retención de 10 minutos cocinados."}, {"id": 92, "type": "vf", "category": "Fritos, Porciones y Shake", "question": "VERDADERO O FALSO: Las papas regulares encestadas crudas duran máximo 15 minutos, y las Crisscut cocinadas duran 7 minutos.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Están cambiadas: papas regulares encestadas CRUDAS duran 30 minutos (cocinadas 7 min), y las Crisscut cocinadas duran 15 minutos."}, {"id": 93, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "Respecto a los Chicken Tenders y el Fillet de pollo, ¿cuánto duran porcionados y cuánto duran ya cocinados en línea?", "options": ["Ambos duran 48 horas porcionados y 30 minutos cocinados en línea", "Ambos duran 24 horas porcionados y 20 minutos cocinados en línea", "Tenders duran 48 horas porcionados y 20 min cocinados en línea; Fillet dura 30 min cocinado en línea", "Ambos duran 72 horas porcionados y 30 minutos cocinados en línea"], "correct": 0, "explanation": "Tanto Chicken Tenders como Fillet de pollo duran 5 días crudos, 48 horas porcionados, 30 minutos cocinados en línea y requieren 165°F de temperatura interna (solo difieren en descongelación: Tenders 36 hrs vs. Fillet 48 hrs)."}, {"id": 94, "type": "vf", "category": "Fritos, Porciones y Shake", "question": "VERDADERO O FALSO: Las papas regulares medianas pesan 4.6 oz y las grandes/regulares pesan 5.2 oz.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Las papas regulares medianas pesan 3.2 oz (4.6 oz es el peso de las Crisscut Fries). Las grandes/regulares sí pesan 5.2 oz."}, {"id": 95, "type": "mc", "category": "StarCORE (Esencial)", "question": "¿Qué es StarCORE y qué formularios anteriores sustituye?", "options": ["Evaluación de Normas de Seguridad Alimentaria y Marca (auditoría NSF) que sustituye QA y O.A. en una única evaluación unificada", "Evaluación de Normas de Seguridad Alimentaria y Marca (auditoría NSF) que sustituye solo a QA, manteniendo O.A. como evaluación aparte", "Evaluación de Normas de Seguridad Alimentaria y Marca (auditoría NSF) que sustituye el tablero ROS y el Talk In en una única evaluación", "Evaluación de Normas de Seguridad Alimentaria y Marca (auditoría NSF) que sustituye QA y O.A. en dos evaluaciones separadas por turno"], "correct": 0, "explanation": "StarCORE es la Evaluación de Normas de Seguridad Alimentaria y Marca (auditoría NSF) que sustituye los formularios anteriores de QA (Garantía de Calidad) y O.A. (Evaluación de Operaciones) en una única evaluación."}, {"id": 96, "type": "mc", "category": "StarCORE (Esencial)", "question": "¿Qué significan exactamente las siglas CORE en StarCORE?", "options": ["C: Consistencia | O: Operaciones | R: Readiness | E: Excelencia", "C: Calidad | O: Orden | R: Rapidez | E: Efficiency", "C: Control | O: Operaciones | R: Review | E: Estándares", "C: Consistencia | O: Organización | R: Rendimiento | E: Exactitud"], "correct": 0, "explanation": "CORE = Consistencia, Operaciones, Readiness (Preparación), Excelencia."}, {"id": 97, "type": "mc", "category": "StarCORE (Esencial)", "question": "StarCORE parte en 100 puntos. ¿Cuántos puntos se descuentan por cada tipo de falta?", "options": ["Crítico seguridad alimentaria: -5 pts | Especialidad seguridad alimentaria: -2.5 pts | Estándares de marca: -1 pt", "Crítico seguridad alimentaria: -10 pts | Especialidad seguridad alimentaria: -5 pts | Estándares de marca: -2 pts", "Crítico seguridad alimentaria: -5 pts | Especialidad seguridad alimentaria: -2 pts | Estándares de marca: -0.5 pts", "Crítico seguridad alimentaria: -4 pts | Especialidad seguridad alimentaria: -2.5 pts | Estándares de marca: -1 pt"], "correct": 0, "explanation": "Deducciones desde 100 puntos: Crítico seguridad alimentaria = -5 puntos; Especialidad seguridad alimentaria = -2.5 puntos; Estándares de marca = -1 punto."}, {"id": 98, "type": "mc", "category": "StarCORE (Esencial)", "question": "¿Cuál es la escala oficial de rangos A, B, C y F en StarCORE y si exige Plan de acción / 2da auditoría (en ese orden)?", "options": ["A (96–100): No/No | B (90–95): No/No | C (82–89): Sí/No | F (0–81): Sí/Sí", "A (96–100): No/No | B (90–95): Sí/No | C (82–89): Sí/Sí | F (0–81): Sí/Sí", "A (95–100): No/No | B (85–94): No/No | C (75–84): Sí/Sí | F (0–74): Cierre", "A (90–100): No/No | B (82–89): No/No | C (70–81): Sí/No | F (0–69): Sí/Sí"], "correct": 0, "explanation": "Escala exacta: Rango A (96–100: No/No), Rango B (90–95: No/No), Rango C (82–89: Plan de acción Sí / 2da auditoría No), Rango F (0–81: Plan de acción Sí / 2da auditoría Sí)."}, {"id": 99, "type": "vf", "category": "StarCORE (Esencial)", "question": "VERDADERO O FALSO: Si un restaurante inicia en 100 puntos y pierde 2 críticos (-5 c/u), 2 especialidades (-2.5 c/u) y 4 estándares de marca (-1 c/u), queda en 81 puntos, lo que corresponde a Rango F (Plan de acción Sí y 2da auditoría Sí).", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Saca la cuenta: 2×(-5) = -10; 2×(-2.5) = -5; 4×(-1) = -4. Total descuento = -19 puntos -> 100 - 19 = 81 puntos, que entra en Rango F (0 a 81 pts: Plan de acción Sí y 2da auditoría Sí)."}, {"id": 100, "type": "vf", "category": "StarCORE (Esencial)", "question": "VERDADERO O FALSO: En StarCORE, obtener 89 puntos (Rango C) exige tanto Plan de Acción como una 2da auditoría.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! El Rango C (82 a 89 puntos) exige Plan de acción: SÍ, pero 2da auditoría: NO. La 2da auditoría solo se exige en el Rango F (0 a 81 puntos)."}, {"id": 101, "type": "mc", "category": "Fritos, Porciones y Shake", "question": "Sobre las Sweet Fries, ¿cuál es su peso por porción, su tiempo de cocción y su sazonado?", "options": ["Pesan 5.2 oz, se cocinan por 2 minutos y llevan sal", "Pesan 5.2 oz, se cocinan por 3 minutos y llevan sal", "Pesan 4.6 oz, se cocinan por 2:30 minutos y llevan sal", "Pesan 5.2 oz, se cocinan por 2 minutos y NO llevan sal"], "correct": 0, "explanation": "Las Sweet Fries pesan 5.2 oz, se cocinan por 2 minutos (menos que las regulares y Crisscut de 2:30 min) y llevan sal."}, {"id": 102, "type": "vf", "category": "Fritos, Porciones y Shake", "question": "VERDADERO O FALSO: Las Sweet Fries pesan 5.2 oz, se cocinan por 3 minutos y no llevan sal.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Aunque sí pesan 5.2 oz, las Sweet Fries se cocinan por 2 minutos (no 3 minutos) y SÍ llevan sal."}, {"id": 103, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "¿Cuántas onzas de Magnesol se echan en total a la tina al filtrar, a qué temperatura debe estar el aceite y en qué estado debe estar la freidora?", "options": ["32 oz de Magnesol, aceite a 350°F y freidora apagada", "16 oz de Magnesol, aceite a 350°F y freidora encendida (para mantener el calor y que no se tapen los tubos)", "32 oz de Magnesol, aceite frío (250°F) y freidora apagada", "64 oz de Magnesol, aceite a 350°F y freidora apagada"], "correct": 0, "explanation": "Al filtrar: apagar la freidora con el aceite a 350°F (para evitar incendio y evitar que se tapen los tubos) y colocar exactamente 32 oz de Magnesol en el filtro de malla / tina."}, {"id": 104, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "Durante el filtrado de aceite, al presionar el botón 'Filter Timer', ¿cuánto tiempo como mínimo debe circular el aceite en el sistema de la freidora?", "options": ["Por lo menos 14 minutos", "Por lo menos 5 minutos", "Por lo menos 3 minutos", "Por lo menos 30 minutos"], "correct": 0, "explanation": "¡Ojo con esta trampa! Según el manual Pocket de freidora (paso 7 del filtrado), al presionar 'Filter Timer' el aceite debe circular por el sistema de la freidora por lo menos 14 MINUTOS."}, {"id": 105, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "¿Cuánto tiempo debes dejar remojando las boquillas de la máquina de bebidas en sanitizante?", "options": ["10 minutos", "1 hora", "20 horas", "Toda la noche hasta la apertura"], "correct": 0, "explanation": "Las boquillas y difusores de la máquina de bebidas se remojan en solución sanitizante por 10 minutos (y luego se dejan secar al aire). Dejarlas remojando por horas o toda la noche deteriora las piezas y el sanitizante pierde efectividad."}, {"id": 106, "type": "vf", "category": "Aceite, Filtrado y Equipos", "question": "VERDADERO O FALSO: Al cierre del turno, las boquillas de la máquina de bebidas deben quedar remojando en sanitizante toda la noche para asegurar una mejor desinfección.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Las boquillas NO se dejan remojando toda la noche: se lavan, enjuagan, se remojan en sanitizante solo 10 minutos y luego se dejan secar al aire."}, {"id": 107, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "¿Cuáles son los 6 enemigos del aceite que aceleran su oxidación y descomposición?", "options": ["Agua, sal, altas temperaturas, carbón, químicos y aire", "Agua, sal, lechuga, carbón, químicos y aire", "Agua, azúcar, bajas temperaturas, carbón, químicos y vapor", "Sal, altas temperaturas, pan, carbón, jabón y frío"], "correct": 0, "explanation": "Los 6 enemigos del aceite son: Agua, Sal, Altas temperaturas, Carbón, Químicos y Aire. Todos aceleran la oxidación y acortan la vida útil del aceite."}, {"id": 108, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "Cuando la tina de la freidora queda vacía durante el filtrado, ¿con qué debes restregar las paredes internas de la tina?", "options": ["Solo con una toalla de papel seca", "Con agua tibia y jabón desengrasante, enjuagando bien", "Con un paño rojo húmedo con sanitizante a 200 PPM", "Con esponja metálica mojada y luego secar"], "correct": 0, "explanation": "¡Regla crítica del paso 5! Con la tina vacía se restriegan las paredes únicamente con TOALLA DE PAPEL. Nunca uses jabón ni agua (ambos son enemigos del aceite)."}, {"id": 109, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "¿Cuál de estos implementos NO forma parte del equipo de seguridad obligatorio para filtrar el aceite?", "options": ["Guantes desechables de látex", "Guantes resistentes al calor", "Careta facial", "Pechera"], "correct": 0, "explanation": "El equipo de seguridad obligatorio para filtrar aceite es: guantes resistentes al calor, careta facial y pechera. Los guantes desechables de látex NO protegen contra quemaduras de aceite a 350°F."}, {"id": 110, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "¿Cada cuánto se mide la calidad del aceite, con qué equipo se verifican los compuestos polares y cuántos minutos antes de vender se encienden las tinas?", "options": ["Medición: una vez al día | Polares: con medidor digital TESTO | Tinas se encienden: 30 minutos antes de vender", "Medición: cada hora | Polares: solo mirando el color del aceite | Tinas se encienden: 10 minutos antes de vender", "Medición: una vez a la semana | Polares: con medidor digital TESTO | Tinas se encienden: 15 minutos antes de vender", "Medición: una vez al día | Polares: con termómetro de carne | Tinas se encienden: 5 minutos antes de vender"], "correct": 0, "explanation": "La calidad del aceite se mide una vez al día, los polares se verifican únicamente con el equipo digital TESTO y las tinas de aceite se encienden 30 minutos antes de empezar a vender."}, {"id": 111, "type": "vf", "category": "Aceite, Filtrado y Equipos", "question": "VERDADERO O FALSO: Para que el aceite fluya mejor al abrir la válvula de drenaje, se debe mantener la freidora encendida a 350°F mientras baja el aceite.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! Aunque el aceite sí debe estar a 350°F, la freidora debe APAGARSE antes de abrir la válvula; bajar el aceite con la freidora encendida puede provocar un incendio."}, {"id": 112, "type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "Antes de mover y desarmar el Broiler para limpiarlo, ¿cuánto tiempo se debe dejar enfriar y cada cuánto se limpia el alimentador de alambre?", "options": ["Enfriar mínimo 15 minutos | Alimentador de alambre: limpiar cada 4 horas", "Enfriar mínimo 5 minutos | Alimentador de alambre: limpiar solo al cierre", "Enfriar mínimo 60 minutos | Alimentador de alambre: limpiar cada 2 horas", "Enfriar mínimo 10 minutos | Alimentador de alambre: limpiar cada 8 horas"], "correct": 0, "explanation": "Según el manual de equipos: antes de mover y desarmar el Broiler debe enfriarse mínimo 15 minutos (recomendado 20 a 25 min), y el alimentador de alambre se limpia cada 4 horas."}, {"id": 113, "type": "vf", "category": "Aceite, Filtrado y Equipos", "question": "VERDADERO O FALSO: La bandeja para grasa del Broiler se debe limpiar únicamente cuando esté fría.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! La bandeja para grasa del Broiler siempre debe limpiarse cuando esté fría para prevenir quemaduras."}, {"id": 114, "type": "vf", "category": "Aceite, Filtrado y Equipos", "question": "VERDADERO O FALSO: Al finalizar el filtrado de la freidora, la reja se vuelve a colocar ENCIMA del filtro de sedimentos limpio y seco.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Paso 10 del filtrado: volver a poner el filtro de sedimento limpio y seco y colocar la reja ENCIMA del filtro de sedimentos."}, {"type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "Al comenzar a desarmar el Broiler para su limpieza (una vez frío), ¿qué es lo PRIMERO que se retira?", "options": ["El alimentador de alambre", "La bandeja para grasa", "El catalizador", "La placa calentadora"], "correct": 0, "explanation": "Según el orden oficial de desarmado del Broiler (después de enfriarlo mínimo 15 min, recomendado 20 a 25 min), lo primero que se retira es el alimentador de alambre.", "id": 115}, {"type": "mc", "category": "Caducidades, PLV y Línea", "question": "Cuando preparamos tomates para la línea, ¿es obligatorio colocarles agua con hielo sí o sí?", "options": ["No, solo es necesario si los tomates no están maduros / firmes y necesitan endurecerse 3 a 5 min en agua helada con hielo", "Sí, es obligatorio sumergirlos de 3 a 5 min en agua helada con hielo después de sanitizar para fijar su textura", "No, se enjuagan solo con agua fría corriente por 15 minutos y nunca se usa hielo porque altera el corte de la rebanadora", "Sí, se dejan en agua helada con hielo durante 3 a 5 min antes del lavado con Kay Veggie Wash para limpiar impurezas"], "correct": 0, "explanation": "No es obligatorio siempre: el baño en agua helada con hielo (3 a 5 minutos) solo es necesario cuando los tomates no están en su punto/firmes y requieren endurecerse antes de rebanar.", "id": 116}, {"type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "Al armar una Famous Star, ¿cuáles son las medidas EXACTAS de mayonesa y salsa especial que lleva?", "options": ["0.30 oz de mayonesa en corona y base + 0.62 oz de salsa especial", "0.30 oz de mayonesa solo en la base + 0.60 oz de salsa especial", "0.50 oz de mayonesa en corona y base + 0.62 oz de salsa clásica", "0.25 oz de mayonesa en corona y base + 0.50 oz de salsa especial"], "correct": 0, "explanation": "Famous Star lleva corona pan regular, 0.30 oz mayonesa, 0.62 oz salsa especial, 1 queso americano, 1 carne regular, 3 aros cebolla, 2 tomates, 2 hojas lechuga, 3 pepinillos, 0.30 oz mayonesa y base pan regular.", "id": 117}, {"type": "mc", "category": "Regular, Pollo y Desayunos (+ Oz)", "question": "¿Cuál de estas combinaciones de onzas de salsa es 100% CORRECTA?", "options": ["Famous Star: 0.62 oz salsa especial | Big Carl: 0.60 oz salsa clásica | Western Bacon: 0.50 oz BBQ | Bacon Swiss Chicken: 0.40 oz ranch", "Famous Star: 0.60 oz salsa especial | Big Carl: 0.62 oz salsa clásica | Western Bacon: 0.50 oz BBQ | Bacon Swiss Chicken: 0.40 oz ranch", "Famous Star: 0.62 oz salsa especial | Big Carl: 0.60 oz salsa clásica | Western Bacon: 0.30 oz BBQ | Bacon Swiss Chicken: 0.50 oz ranch", "Famous Star: 0.50 oz salsa especial | Big Carl: 0.60 oz salsa clásica | Western Bacon: 0.50 oz BBQ | Bacon Swiss Chicken: 0.25 oz mayo"], "correct": 0, "explanation": "Revisa los decimales exactos: Famous Star = 0.62 oz especial, Big Carl = 0.60 oz clásica, Western Bacon = 0.50 oz BBQ y Bacon Swiss Chicken = 0.40 oz ranch.", "id": 118}, {"type": "vf", "category": "Aceite, Filtrado y Equipos", "question": "VERDADERO O FALSO: La tina de la freidora se puede limpiar con desengrasante para remover mejor la grasa adherida.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! NO se puede limpiar la tina de la freidora con desengrasante (ni jabón ni agua). Los químicos y el agua son enemigos del aceite; cuando la tina está vacía se limpia únicamente con toalla de papel.", "id": 119}, {"type": "mc", "category": "Aceite, Filtrado y Equipos", "question": "Al medir la degradación del aceite con el medidor digital TESTO (compuestos polares), ¿qué porcentaje indica alerta / posible descarte y a partir de cuál el descarte es obligatorio?", "options": ["Alrededor del 20% (20% a 24%) es alerta / posible descarte, y sobre 25% el descarte es obligatorio sí o sí", "Alrededor del 15% (15% a 19%) es alerta / posible descarte, y sobre 20% el descarte es obligatorio sí o sí", "Alrededor del 20% (20% a 24%) es alerta / posible descarte, y sobre 30% el descarte es obligatorio sí o sí", "Alrededor del 25% (25% a 29%) es alerta / posible descarte, y sobre 35% el descarte es obligatorio sí o sí"], "correct": 0, "explanation": "Con el medidor digital TESTO (compuestos polares): alrededor del 20% (20% a 24%) es zona de alerta/posible descarte, y sobre 25% el descarte del aceite es OBLIGATORIO sí o sí.", "id": 120}, {"type": "vf", "category": "Aceite, Filtrado y Equipos", "question": "VERDADERO O FALSO: Si el medidor digital TESTO marca 26% de compuestos polares en una tina, el aceite todavía se puede seguir usando hasta llegar al 30%.", "options": ["Verdadero", "Falso"], "correct": 1, "explanation": "¡FALSO! En el TESTO, alrededor del 20% es alerta/posible descarte y sobre 25% el descarte del aceite es obligatorio sí o sí.", "id": 121}, {"type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "En el Servicio Super Star de Carl's Jr., ¿qué dice la 'Regla de Oro'?", "options": ["Trata a los demás como te gustaría ser tratado", "Entrega siempre el pedido en menos de 2 minutos", "Asume siempre combo grande en cada orden", "Llama siempre al gerente ante cualquier consulta"], "correct": 0, "explanation": "La Regla de Oro establece: 'Trata como te gustaría ser tratado'.", "id": 122}, {"type": "mc", "category": "Entrenador, SUPER y Servicio", "question": "Trampa de siglas: ¿qué significa la letra 'S' en SUPER, en SMART y en EPDSA respectivamente?", "options": ["SUPER: Sonrisas | SMART: Sonría y sugiera | EPDSA: Solucionar", "SUPER: Servicio | SMART: Salude y sugiera | EPDSA: Sonreír", "SUPER: Seguridad | SMART: Sonría y salude | EPDSA: Solucionar", "SUPER: Sonrisas | SMART: Sugiera y cierre | EPDSA: Servir"], "correct": 0, "explanation": "Repasa las 3 siglas completas sin mezclarlas: SUPER = Sonrisas, Urgencia, Placer, Enfocado, Recuperar | SMART = Sonría, Mejor en combo, Adicionales, Repita la orden, Thanks | EPDSA = Escuchar, Permanecer calmado, Disculparse, Solucionar, Agradecer.", "id": 123}, {"type": "mc", "category": "Fritos, Porciones y Shake", "question": "¿Cuántas onzas de helado lleva exactamente un Cono, un Vaso y una Galleta Sándwich?", "options": ["Cono: 2 oz | Vaso: 5 oz | Galleta sándwich: 2 oz", "Cono: 3 oz | Vaso: 5 oz | Galleta sándwich: 3 oz", "Cono: 2 oz | Vaso: 6 oz | Galleta sándwich: 2 oz", "Cono: 2 oz | Vaso: 4 oz | Galleta sándwich: 3 oz"], "correct": 0, "explanation": "Porciones exactas de helado: Cono = 2 oz, Vaso = 5 oz y Galleta sándwich = 2 oz (recuerda que el Ice Cream Shake lleva 8 oz de helado).", "id": 124}, {"type": "vf", "category": "Fritos, Porciones y Shake", "question": "VERDADERO O FALSO: El cono de helado y la galleta sándwich llevan 2 oz de helado cada uno, mientras que el vaso de helado lleva 5 oz.", "options": ["Verdadero", "Falso"], "correct": 0, "explanation": "¡VERDADERO! Cono = 2 oz, Galleta sándwich = 2 oz y Vaso = 5 oz.", "id": 125}];
+      var BANK_BY_ID = {};
+      for (var bi = 0; bi < BANK.length; bi++) {
+        BANK_BY_ID[BANK[bi].id] = BANK[bi];
+      }
+
+      var STORAGE_KEY = "carls_jr_trainer_124_live_v10";
+      var PIN_SESSION_KEY = "carls_jr_panel_unlocked_v1";
+      var LETTERS = ["A", "B", "C", "D"];
+
+      var db = null;
+      var isOnline = false;
+      var dbErrorMsg = "";
+      var panelListenerAttached = false;
+      var allSessions = [];
+      var expandedDetails = {};
+      var activePanelStatus = "ALL";
+      var activePanelSubTab = "live";
+
+      var state = {
+        sessionId: null,
+        name: "",
+        mode: "exam",
+        category: "ALL",
+        items: [],
+        index: 0,
+        answers: [],
+        startedAt: null,
+        finishedAt: null
+      };
+
+      var selectedOpt = null;
+      var locked = false;
+      var clockInterval = null;
+
+      function el(id) {
+        return document.getElementById(id);
+      }
+
+      function pad2(n) {
+        return n < 10 ? "0" + n : "" + n;
+      }
+
+      function formatTime(ms) {
+        var totalSec = Math.max(0, Math.floor((ms || 0) / 1000));
+        var m = Math.floor(totalSec / 60);
+        var s = totalSec % 60;
+        return pad2(m) + ":" + pad2(s);
+      }
+
+      function formatDateTime(ts) {
+        if (!ts) return "—";
+        var d = new Date(ts);
+        return pad2(d.getDate()) + "/" + pad2(d.getMonth() + 1) + " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+      }
+
+      function safeGet(key) {
+        try { return window.localStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; }
+      }
+
+      function safeSet(key, val) {
+        try { if (window.localStorage) window.localStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function safeRemove(key) {
+        try { if (window.localStorage) window.localStorage.removeItem(key); } catch (e) {}
+      }
+
+      function safeSessionGet(key) {
+        try { return window.sessionStorage ? window.sessionStorage.getItem(key) : null; } catch (e) { return null; }
+      }
+
+      function safeSessionSet(key, val) {
+        try { if (window.sessionStorage) window.sessionStorage.setItem(key, val); } catch (e) {}
+      }
+
+      function safeScrollTop() {
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function makeSessionId() {
+        return "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function showToast(msg) {
+        var t = el("toast");
+        if (!t) return;
+        t.textContent = msg || "¡Listo!";
+        t.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () { t.classList.add("hidden"); }, 2600);
+      }
+
+      // ================================================================
+      // FIREBASE INIT & SINCRONIZACIÓN EN TIEMPO REAL
+      // ================================================================
+      function updateCloudBadge() {
+        var dot = el("cloudDot");
+        var txt = el("cloudText");
+        var badge = el("cloudBadge");
+        if (!dot || !txt || !badge) return;
+
+        if (!db) {
+          dot.className = "live-dot offline";
+          txt.textContent = "Solo local";
+          badge.className = "pill red";
+        } else if (isOnline) {
+          dot.className = "live-dot";
+          txt.textContent = "En vivo";
+          badge.className = "pill green";
+        } else {
+          dot.className = "live-dot connecting";
+          txt.textContent = "Sin red";
+          badge.className = "pill warn";
+        }
+      }
+
+      function initFirebase() {
+        try {
+          if (typeof window.firebase === "undefined" || !window.firebase.initializeApp) {
+            updateCloudBadge();
+            return;
+          }
+          if (!window.firebase.apps.length) {
+            window.firebase.initializeApp(FIREBASE_CONFIG);
+          }
+          db = window.firebase.database();
+          db.ref(".info/connected").on("value", function (snap) {
+            isOnline = !!snap.val();
+            updateCloudBadge();
+          });
+        } catch (e) {
+          db = null;
+          dbErrorMsg = "No se pudo inicializar Firebase: " + (e && e.message ? e.message : e);
+          updateCloudBadge();
+        }
+      }
+
+      function buildCategoryStats(answers) {
+        var map = {};
+        var order = [];
+        for (var i = 0; i < answers.length; i++) {
+          var a = answers[i];
+          if (!map[a.category]) {
+            map[a.category] = { name: a.category, ok: 0, total: 0 };
+            order.push(a.category);
+          }
+          map[a.category].total++;
+          if (a.correct) map[a.category].ok++;
+        }
+        var out = [];
+        for (var j = 0; j < order.length; j++) {
+          var st = map[order[j]];
+          out.push({
+            name: st.name,
+            ok: st.ok,
+            total: st.total,
+            pct: st.total > 0 ? Math.round((st.ok / st.total) * 100) : 0
+          });
+        }
+        return out;
+      }
+
+      function syncSessionToFirebase(isFinal) {
+        if (!db || !state.sessionId) return;
+        try {
+          var answered = state.answers.length;
+          var correct = 0;
+          var marks = "";
+          var wrongItems = [];
+
+          for (var i = 0; i < answered; i++) {
+            var a = state.answers[i];
+            if (a.correct) {
+              correct++;
+              marks += "1";
+            } else {
+              marks += "0";
+              wrongItems.push({
+                id: a.id,
+                cat: a.category,
+                q: a.question,
+                picked: a.options[a.selected] || "",
+                right: a.options[a.correctIndex] || ""
+              });
+            }
+          }
+
+          var now = Date.now();
+          var pct = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+          var payload = {
+            id: state.sessionId,
+            name: state.name || "Sin nombre",
+            mode: state.mode,
+            category: state.category,
+            totalQuestions: state.items.length,
+            answeredCount: answered,
+            correctCount: correct,
+            wrongCount: answered - correct,
+            pct: pct,
+            status: isFinal ? "finalizado" : "en_curso",
+            startedAt: state.startedAt || now,
+            updatedAt: now,
+            finishedAt: isFinal ? (state.finishedAt || now) : null,
+            elapsedMs: (isFinal && state.finishedAt ? state.finishedAt : now) - (state.startedAt || now),
+            marks: marks,
+            categories: buildCategoryStats(state.answers),
+            wrongItems: wrongItems
+          };
+
+          db.ref(DB_ROOT + "/" + state.sessionId).set(payload).then(function () {
+            var pill = el("resultSyncPill");
+            if (pill && isFinal) {
+              pill.className = "pill green";
+              pill.textContent = "✓ Guardado en el panel en vivo";
+            }
+          }).catch(function (err) {
+            var pill = el("resultSyncPill");
+            if (pill && isFinal) {
+              pill.className = "pill warn";
+              pill.textContent = "⚠ Guardado solo en este teléfono (revisa Reglas de Firebase)";
+            }
+            if (err && err.code) dbErrorMsg = "Firebase: " + err.code + " — " + err.message;
+          });
+        } catch (e) {}
+      }
+
+      // ================================================================
+      // LÓGICA DE LA PRUEBA
+      // ================================================================
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function getPoolForFilter(filterVal) {
+        if (filterVal === "ALL") return BANK.slice();
+        if (filterVal === "VF_ONLY") {
+          return BANK.filter(function (q) { return q.type === "vf"; });
+        }
+        return BANK.filter(function (q) { return q.category === filterVal; });
+      }
+
+      function selectMode(mode) {
+        state.mode = mode;
+        var examBtn = el("modeExam");
+        var pracBtn = el("modePractice");
+        if (examBtn) {
+          examBtn.classList.toggle("active", mode === "exam");
+          examBtn.setAttribute("aria-pressed", mode === "exam" ? "true" : "false");
+        }
+        if (pracBtn) {
+          pracBtn.classList.toggle("active", mode === "practice");
+          pracBtn.classList.toggle("practice-active", mode === "practice");
+          pracBtn.setAttribute("aria-pressed", mode === "practice" ? "true" : "false");
+        }
+        syncTopicUI();
+      }
+
+      function syncTopicUI() {
+        var sel = el("categoryFilter");
+        var val = sel ? sel.value : "ALL";
+        var count = getPoolForFilter(val).length;
+        var modeText = state.mode === "practice" ? "Modo Práctica" : "Modo Examen";
+
+        if (el("examCountPill")) el("examCountPill").textContent = count + " preg.";
+        if (el("topTimer")) el("topTimer").textContent = count + " preg.";
+
+        var startBtn = el("startBtn");
+        if (startBtn) {
+          startBtn.textContent = "Comenzar " + modeText + " (" + count + " preguntas) →";
+          startBtn.classList.toggle("btn-green", state.mode === "practice");
+          startBtn.classList.toggle("btn-primary", state.mode !== "practice");
+        }
+
+        var chips = document.querySelectorAll("#topicChips .chip");
+        for (var i = 0; i < chips.length; i++) {
+          var c = chips[i].getAttribute("data-cat");
+          chips[i].classList.toggle("active-chip", c === val);
+        }
+      }
+
+      function quickPick(cat) {
+        var sel = el("categoryFilter");
+        if (!sel) return;
+        sel.value = sel.value === cat ? "ALL" : cat;
+        syncTopicUI();
+      }
+
+      function saveState() {
+        safeSet(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function clearSaved() {
+        safeRemove(STORAGE_KEY);
+        if (el("resumeBox")) el("resumeBox").classList.add("hidden");
+      }
+
+      function checkSaved() {
+        try {
+          var raw = safeGet(STORAGE_KEY);
+          if (!raw) {
+            if (el("resumeBox")) el("resumeBox").classList.add("hidden");
+            return;
+          }
+          var saved = JSON.parse(raw);
+          if (saved && saved.items && saved.items.length > 0 && saved.index < saved.items.length && !saved.finishedAt) {
+            el("resumeBox").classList.remove("hidden");
+            el("resumeMeta").textContent =
+              (saved.name || "Sin nombre") + " • Pregunta " + (saved.index + 1) + " de " + saved.items.length +
+              " (" + (saved.mode === "practice" ? "Práctica" : "Examen") + ")";
+          } else {
+            el("resumeBox").classList.add("hidden");
+          }
+        } catch (e) {
+          if (el("resumeBox")) el("resumeBox").classList.add("hidden");
+        }
+      }
+
+      function showScreen(id) {
+        var screens = ["startScreen", "quizScreen", "resultScreen", "panelScreen"];
+        for (var i = 0; i < screens.length; i++) {
+          var s = el(screens[i]);
+          if (s) s.classList.toggle("hidden", screens[i] !== id);
+        }
+        var root = el("appRoot");
+        if (root) root.classList.toggle("wide-mode", id === "panelScreen");
+        safeScrollTop();
+      }
+
+      function preparePool(rawPool) {
+        var shuffled = shuffle(rawPool);
+        var out = [];
+        for (var i = 0; i < shuffled.length; i++) {
+          var q = shuffled[i];
+          if (q.type === "vf") {
+            out.push({
+              id: q.id,
+              type: q.type,
+              category: q.category,
+              question: q.question,
+              explanation: q.explanation,
+              options: q.options.slice(),
+              correct: q.correct
+            });
+          } else {
+            var indexed = [];
+            for (var k = 0; k < q.options.length; k++) {
+              indexed.push({ text: q.options[k], isCorrect: k === q.correct });
+            }
+            var mixed = shuffle(indexed);
+            var opts = [];
+            var correctIdx = 0;
+            for (var m = 0; m < mixed.length; m++) {
+              opts.push(mixed[m].text);
+              if (mixed[m].isCorrect) correctIdx = m;
+            }
+            out.push({
+              id: q.id,
+              type: q.type,
+              category: q.category,
+              question: q.question,
+              explanation: q.explanation,
+              options: opts,
+              correct: correctIdx
+            });
+          }
+        }
+        return out;
+      }
+
+      function startClock() {
+        clearInterval(clockInterval);
+        clockInterval = setInterval(function () {
+          if (!state.startedAt || state.finishedAt) return;
+          if (el("topTimer")) {
+            el("topTimer").textContent = "⏱ " + formatTime(Date.now() - state.startedAt);
+          }
+        }, 500);
+      }
+
+      function startQuiz() {
+        var nameEl = el("playerName");
+        var noteEl = el("nameNote");
+        var nameInput = nameEl ? nameEl.value.trim() : "";
+
+        if (!nameInput) {
+          if (nameEl) {
+            nameEl.classList.add("input-error");
+            nameEl.focus();
+          }
+          if (noteEl) {
+            noteEl.textContent = "⚠ Escribe tu nombre y apellido para registrar tu prueba en el panel.";
+            noteEl.classList.add("err-text");
+          }
+          showToast("Escribe tu nombre para comenzar");
+          return;
+        }
+
+        if (nameEl) nameEl.classList.remove("input-error");
+        if (noteEl) {
+          noteEl.textContent = "Obligatorio: este nombre aparecerá en el panel de resultados en vivo.";
+          noteEl.classList.remove("err-text");
+        }
+
+        var cat = el("categoryFilter") ? el("categoryFilter").value : "ALL";
+        var pool = preparePool(getPoolForFilter(cat));
+        if (!pool.length) return;
+
+        state = {
+          sessionId: makeSessionId(),
+          name: nameInput,
+          mode: state.mode,
+          category: cat,
+          items: pool,
+          index: 0,
+          answers: [],
+          startedAt: Date.now(),
+          finishedAt: null
+        };
+        saveState();
+        syncSessionToFirebase(false);
+        showScreen("quizScreen");
+        startClock();
+        renderQuestion();
+      }
+
+      function resumeQuiz() {
+        try {
+          var raw = safeGet(STORAGE_KEY);
+          if (!raw) return;
+          var saved = JSON.parse(raw);
+          if (!saved || !saved.items || !saved.items.length) return;
+          if (!saved.sessionId) saved.sessionId = makeSessionId();
+          state = saved;
+          showScreen("quizScreen");
+          startClock();
+          renderQuestion();
+        } catch (e) {}
+      }
+
+      function retryWrongOnly() {
+        var wrongMap = {};
+        for (var i = 0; i < state.answers.length; i++) {
+          if (!state.answers[i].correct) wrongMap[state.answers[i].id] = true;
+        }
+        var wrongPool = BANK.filter(function (q) { return !!wrongMap[q.id]; });
+        if (!wrongPool.length) return;
+
+        state = {
+          sessionId: makeSessionId(),
+          name: state.name,
+          mode: "practice",
+          category: "Repaso de errores",
+          items: preparePool(wrongPool),
+          index: 0,
+          answers: [],
+          startedAt: Date.now(),
+          finishedAt: null
+        };
+        saveState();
+        syncSessionToFirebase(false);
+        showScreen("quizScreen");
+        startClock();
+        renderQuestion();
+      }
+
+      function exitToMenu() {
+        clearInterval(clockInterval);
+        checkSaved();
+        selectMode(state.mode);
+        showScreen("startScreen");
+      }
+
+      function renderQuestion() {
+        var q = state.items[state.index];
+        var total = state.items.length;
+        selectedOpt = null;
+        locked = false;
+
+        var modeBadge = el("activeModeBadge");
+        if (modeBadge) {
+          modeBadge.textContent = state.mode === "practice" ? "🎯 Modo Práctica" : "📝 Modo Examen";
+          modeBadge.className = "pill " + (state.mode === "practice" ? "green" : "gold");
+        }
+
+        el("progressLabel").textContent = "Pregunta " + (state.index + 1) + " de " + total;
+        el("progressBar").style.width = ((state.index / total) * 100) + "%";
+
+        if (state.mode === "practice") {
+          var okCount = 0;
+          for (var c = 0; c < state.answers.length; c++) {
+            if (state.answers[c].correct) okCount++;
+          }
+          el("scoreLive").textContent = "Aciertos: " + okCount + " / " + state.answers.length;
+        } else {
+          el("scoreLive").textContent = "Respondidas: " + state.answers.length + " / " + total;
+        }
+
+        el("qCategory").textContent = q.category;
+        el("qTypeTag").textContent = q.type === "vf" ? "⚡ Verdadero o Falso" : "📝 Selección múltiple";
+        el("qText").textContent = q.question;
+
+        var wrap = el("optionsWrap");
+        wrap.innerHTML = "";
+        wrap.className = q.type === "vf" ? "options vf-grid" : "options";
+
+        for (var i = 0; i < q.options.length; i++) {
+          (function (optIndex) {
+            var btn = document.createElement("button");
+            btn.className = "opt-btn";
+            btn.type = "button";
+            var badge = q.type === "vf" ? (optIndex === 0 ? "V" : "F") : LETTERS[optIndex];
+            btn.innerHTML = '<span class="opt-letter">' + badge + '</span><span>' + escapeHtml(q.options[optIndex]) + '</span>';
+            btn.addEventListener("click", function () {
+              pickOption(optIndex);
+            });
+            wrap.appendChild(btn);
+          })(i);
+        }
+
+        var fb = el("feedbackBox");
+        fb.className = "feedback hidden";
+        fb.innerHTML = "";
+
+        var confirmBtn = el("confirmBtn");
+        var nextBtn = el("nextBtn");
+        confirmBtn.classList.remove("hidden");
+        nextBtn.classList.add("hidden");
+        confirmBtn.disabled = true;
+        confirmBtn.textContent = "Selecciona una opción";
+        safeScrollTop();
+      }
+
+      function pickOption(i) {
+        if (locked) return;
+        selectedOpt = i;
+        var btns = document.querySelectorAll("#optionsWrap .opt-btn");
+        for (var idx = 0; idx < btns.length; idx++) {
+          btns[idx].classList.toggle("selected", idx === i);
+        }
+        var q = state.items[state.index];
+        var confirmBtn = el("confirmBtn");
+        confirmBtn.disabled = false;
+        var label = q.type === "vf" ? q.options[i] : ("opción " + LETTERS[i]);
+        confirmBtn.textContent = "Confirmar " + label + " ✓";
+      }
+
+      function confirmAnswer() {
+        if (locked || selectedOpt === null) return;
+        locked = true;
+
+        var q = state.items[state.index];
+        var isOk = selectedOpt === q.correct;
+        state.answers.push({
+          id: q.id,
+          type: q.type,
+          category: q.category,
+          question: q.question,
+          options: q.options,
+          selected: selectedOpt,
+          correctIndex: q.correct,
+          correct: isOk,
+          explanation: q.explanation
+        });
+
+        if (state.mode === "practice") {
+          var btns = document.querySelectorAll("#optionsWrap .opt-btn");
+          for (var idx = 0; idx < btns.length; idx++) {
+            if (idx === q.correct) btns[idx].classList.add("correct");
+            else if (idx === selectedOpt && !isOk) btns[idx].classList.add("wrong");
+          }
+          var fb = el("feedbackBox");
+          fb.className = "feedback " + (isOk ? "ok" : "bad");
+          fb.innerHTML = "<strong>" + (isOk ? "✅ ¡Correcto!" : "❌ ¡Caíste en el detalle!") + "</strong><br>" + escapeHtml(q.explanation);
+          el("confirmBtn").classList.add("hidden");
+          var nextBtn = el("nextBtn");
+          nextBtn.textContent = state.index + 1 === state.items.length ? "Ver resultado final →" : "Siguiente pregunta →";
+          nextBtn.classList.remove("hidden");
+          saveState();
+          syncSessionToFirebase(false);
+        } else {
+          state.index++;
+          saveState();
+          if (state.index >= state.items.length) {
+            finishQuiz();
+          } else {
+            syncSessionToFirebase(false);
+            renderQuestion();
+          }
+        }
+      }
+
+      function nextQuestion() {
+        state.index++;
+        saveState();
+        if (state.index >= state.items.length) {
+          finishQuiz();
+        } else {
+          renderQuestion();
+        }
+      }
+
+      function finishQuiz() {
+        state.finishedAt = Date.now();
+        clearInterval(clockInterval);
+        saveState();
+        syncSessionToFirebase(true);
+
+        var total = state.answers.length;
+        var correct = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i].correct) correct++;
+        }
+        var wrongCount = total - correct;
+        var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        var passed = pct >= 90;
+        var elapsed = formatTime(state.finishedAt - state.startedAt);
+        var minPass = Math.ceil(total * 0.9);
+        var displayName = state.name ? (", " + state.name) : "";
+
+        el("topTimer").textContent = "Finalizado • " + elapsed;
+
+        var circle = el("scoreCircle");
+        circle.textContent = pct + "%";
+        circle.className = "score-circle " + (passed ? "pass" : "fail");
+
+        el("resultHeadline").textContent = passed
+          ? ("🏆 ¡Aprobado" + displayName + "!")
+          : ("📚 Sigue reforzando" + displayName);
+        el("resultSub").textContent =
+          correct + " de " + total + " correctas • Tiempo: " + elapsed + " • Meta entrenador: 90% (" + minPass + "/" + total + ")";
+
+        if (!state.name) {
+          el("missingNameWrap").classList.remove("hidden");
+          el("resultNameInput").value = "";
+        } else {
+          el("missingNameWrap").classList.add("hidden");
+        }
+
+        el("manualCopyWrap").classList.add("hidden");
+
+        var retryBtn = el("retryWrongBtn");
+        if (wrongCount > 0) {
+          retryBtn.classList.remove("hidden");
+          retryBtn.textContent = "🎯 Repasar solo mis " + wrongCount + " errores";
+        } else {
+          retryBtn.classList.add("hidden");
+        }
+
+        var catStats = buildCategoryStats(state.answers);
+        var bd = el("categoryBreakdown");
+        var bdHtml = "";
+        for (var k = 0; k < catStats.length; k++) {
+          var st = catStats[k];
+          var color = st.pct >= 90 ? "#16c784" : (st.pct >= 70 ? "#f5b700" : "#ff4d4f");
+          bdHtml +=
+            '<div class="cat-row">' +
+              '<div class="cat-row-top">' +
+                '<strong>' + escapeHtml(st.name) + '</strong>' +
+                '<span style="color:' + color + '; font-weight:800;">' + st.ok + '/' + st.total + ' (' + st.pct + '%)</span>' +
+              '</div>' +
+              '<div class="mini-bar"><div class="mini-fill" style="width:' + st.pct + '%; background:' + color + ';"></div></div>' +
+            '</div>';
+        }
+        bd.innerHTML = bdHtml;
+
+        renderReview("wrong");
+        showScreen("resultScreen");
+      }
+
+      function renderReview(filter) {
+        el("tabWrong").classList.toggle("active", filter === "wrong");
+        el("tabAll").classList.toggle("active", filter === "all");
+
+        var list = el("reviewList");
+        var items = [];
+        for (var i = 0; i < state.answers.length; i++) {
+          if (filter === "all" || !state.answers[i].correct) {
+            items.push(state.answers[i]);
+          }
+        }
+
+        if (items.length === 0) {
+          list.innerHTML = '<div class="review-item r-ok"><strong>🎉 ¡Puntaje perfecto!</strong> No tienes ninguna respuesta incorrecta.</div>';
+          return;
+        }
+
+        var out = "";
+        for (var idx = 0; idx < items.length; idx++) {
+          var a = items[idx];
+          out +=
+            '<div class="review-item ' + (a.correct ? "r-ok" : "r-wrong") + '">' +
+              '<div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">' +
+                '<span class="pill gold">' + escapeHtml(a.category) + '</span>' +
+                '<span style="font-weight:800; color:' + (a.correct ? "#16c784" : "#ff7b7d") + ';">' +
+                  (a.correct ? "✓ Correcta" : "✗ Incorrecta") +
+                '</span>' +
+              '</div>' +
+              '<div class="review-q">' + (idx + 1) + '. ' + escapeHtml(a.question) + '</div>' +
+              '<div class="review-ans" style="color:' + (a.correct ? "#7ee8be" : "#ff9b9d") + ';">' +
+                '<strong>Tu respuesta:</strong> ' + escapeHtml(a.options[a.selected]) +
+              '</div>' +
+              (!a.correct
+                ? '<div class="review-ans" style="color:#7ee8be;"><strong>Respuesta correcta:</strong> ' + escapeHtml(a.options[a.correctIndex]) + '</div>'
+                : "") +
+              '<div class="review-exp">💡 ' + escapeHtml(a.explanation) + '</div>' +
+            '</div>';
+        }
+        list.innerHTML = out;
+      }
+
+      function buildWhatsAppText() {
+        var total = state.answers.length;
+        var correct = 0;
+        for (var i = 0; i < total; i++) {
+          if (state.answers[i].correct) correct++;
+        }
+        var pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        var elapsed = formatTime(state.finishedAt - state.startedAt);
+        var status = pct >= 90 ? "APROBADO (≥90%) ✅" : "EN REPASO (<90%) 📌";
+        var topicLabel = state.category === "ALL" ? "Prueba completa" : state.category;
+
+        var finalName = state.name;
+        if (!finalName && el("resultNameInput")) finalName = el("resultNameInput").value.trim();
+        if (!finalName) finalName = "Sin nombre";
+
+        var catStats = buildCategoryStats(state.answers);
+        var lines = [
+          "⭐ *RESULTADO PRUEBA ENTRENADOR CARL'S JR.*",
+          "👤 *Nombre:* " + finalName,
+          "📚 *Tema:* " + topicLabel,
+          "📊 *Puntaje:* " + correct + "/" + total + " (*" + pct + "%*) — " + status,
+          "⏱ *Tiempo:* " + elapsed,
+          "📝 *Modalidad:* " + (state.mode === "practice" ? "Práctica" : "Examen"),
+          "",
+          "*Desglose por área:*"
+        ];
+        for (var k = 0; k < catStats.length; k++) {
+          lines.push("• " + catStats[k].name + ": " + catStats[k].ok + "/" + catStats[k].total + " (" + catStats[k].pct + "%)");
+        }
+        return lines.join("\n");
+      }
+
+      function copyTextToClipboard(text, successMsg, showManualFallback) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(successMsg);
+          }).catch(function () {
+            fallbackCopy(text, successMsg, showManualFallback);
+          });
+        } else {
+          fallbackCopy(text, successMsg, showManualFallback);
+        }
+      }
+
+      function fallbackCopy(text, successMsg, showManualFallback) {
+        var copied = false;
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+        } catch (e) {
+          copied = false;
+        }
+        if (copied) {
+          showToast(successMsg);
+        } else if (showManualFallback) {
+          el("manualCopyText").value = text;
+          el("manualCopyWrap").classList.remove("hidden");
+          showToast("Copia el texto que apareció abajo 👇");
+        } else {
+          showToast("No se pudo copiar automáticamente");
+        }
+      }
+
+      function copyWhatsApp() {
+        copyTextToClipboard(buildWhatsAppText(), "¡Resultado copiado para WhatsApp!", true);
+      }
+
+      function restartToMenu() {
+        clearSaved();
+        selectMode(state.mode);
+        showScreen("startScreen");
+      }
+
+      // ================================================================
+      // PANEL EN VIVO TIPO SOCRATIVE
+      // ================================================================
+      function openPanel() {
+        showScreen("panelScreen");
+        try {
+          if (window.location.hash !== "#panel") {
+            window.history.replaceState(null, "", "#panel");
+          }
+        } catch (e) {}
+
+        var isUnlocked = safeSessionGet(PIN_SESSION_KEY) === "1";
+        if (isUnlocked) {
+          showUnlockedPanel();
+        } else {
+          el("pinGate").classList.remove("hidden");
+          el("panelContent").classList.add("hidden");
+          el("pinError").classList.add("hidden");
+          el("pinInput").value = "";
+          setTimeout(function () { if (el("pinInput")) el("pinInput").focus(); }, 60);
+        }
+      }
+
+      function closePanel() {
+        try {
+          if (window.location.hash === "#panel") {
+            window.history.replaceState(null, "", window.location.pathname + window.location.search);
+          }
+        } catch (e) {}
+        exitToMenu();
+      }
+
+      function tryUnlockPin() {
+        var val = el("pinInput") ? el("pinInput").value.trim() : "";
+        if (val === PANEL_PIN) {
+          safeSessionSet(PIN_SESSION_KEY, "1");
+          el("pinError").classList.add("hidden");
+          showUnlockedPanel();
+        } else {
+          el("pinError").classList.remove("hidden");
+          el("pinInput").select();
+        }
+      }
+
+      function showUnlockedPanel() {
+        el("pinGate").classList.add("hidden");
+        el("panelContent").classList.remove("hidden");
+        attachPanelListener();
+        renderPanel();
+      }
+
+      function showPanelDbError(msg) {
+        var box = el("panelDbError");
+        if (!box) return;
+        if (!msg) {
+          box.classList.add("hidden");
+          box.innerHTML = "";
+        } else {
+          box.classList.remove("hidden");
+          box.innerHTML = "<strong>⚠ Aviso de conexión Firebase:</strong> " + escapeHtml(msg);
+        }
+      }
+
+      function attachPanelListener() {
+        if (panelListenerAttached) return;
+        if (!db) {
+          showPanelDbError(dbErrorMsg || "No hay conexión a Firebase. Abre la página con internet.");
+          return;
+        }
+        panelListenerAttached = true;
+        db.ref(DB_ROOT).on("value", function (snap) {
+          showPanelDbError("");
+          var val = snap.val();
+          var list = [];
+          if (val && typeof val === "object") {
+            var keys = Object.keys(val);
+            for (var i = 0; i < keys.length; i++) {
+              var item = val[keys[i]];
+              if (item && typeof item === "object") {
+                if (!item.id) item.id = keys[i];
+                list.push(item);
+              }
+            }
+          }
+          allSessions = list;
+          renderPanel();
+        }, function (err) {
+          panelListenerAttached = false;
+          var msg = (err && err.code === "PERMISSION_DENIED")
+            ? "Permiso denegado en Realtime Database. Revisa la pestaña 'Reglas' en tu consola de Firebase."
+            : ("Error leyendo datos: " + (err && err.message ? err.message : err));
+          showPanelDbError(msg);
+        });
+      }
+
+      function getFilteredSessions() {
+        var search = (el("panelSearch") ? el("panelSearch").value.trim().toLowerCase() : "");
+        var modeFilter = el("panelModeFilter") ? el("panelModeFilter").value : "ALL";
+        var sortBy = el("panelSort") ? el("panelSort").value : "recent";
+
+        var filtered = allSessions.filter(function (s) {
+          if (search && String(s.name || "").toLowerCase().indexOf(search) === -1) return false;
+          if (modeFilter !== "ALL" && s.mode !== modeFilter) return false;
+          if (activePanelStatus === "en_curso" && s.status !== "en_curso") return false;
+          if (activePanelStatus === "finalizado" && s.status !== "finalizado") return false;
+          if (activePanelStatus === "pass" && !(s.status === "finalizado" && (s.pct || 0) >= 90)) return false;
+          if (activePanelStatus === "fail" && !(s.status === "finalizado" && (s.pct || 0) < 90)) return false;
+          return true;
+        });
+
+        filtered.sort(function (a, b) {
+          if (sortBy === "high") return (b.pct || 0) - (a.pct || 0) || (b.answeredCount || 0) - (a.answeredCount || 0);
+          if (sortBy === "low") return (a.pct || 0) - (b.pct || 0) || (b.answeredCount || 0) - (a.answeredCount || 0);
+          if (sortBy === "name") return String(a.name || "").localeCompare(String(b.name || ""));
+          return (b.updatedAt || b.startedAt || 0) - (a.updatedAt || a.startedAt || 0);
+        });
+
+        return filtered;
+      }
+
+      function renderPanel() {
+        // KPIs globales
+        var total = allSessions.length;
+        var liveCount = 0;
+        var finCount = 0;
+        var passCount = 0;
+        var pctSum = 0;
+        var pctCount = 0;
+
+        for (var i = 0; i < total; i++) {
+          var s = allSessions[i];
+          if (s.status === "en_curso") liveCount++;
+          if (s.status === "finalizado") {
+            finCount++;
+            if ((s.pct || 0) >= 90) passCount++;
+          }
+          if ((s.answeredCount || 0) > 0) {
+            pctSum += (s.pct || 0);
+            pctCount++;
+          }
+        }
+
+        el("kpiTotal").textContent = total;
+        el("kpiFinalizados").textContent = finCount + " finalizados";
+        el("kpiLive").textContent = liveCount;
+        el("kpiPass").textContent = passCount;
+        el("kpiPassRate").textContent = (finCount > 0 ? Math.round((passCount / finCount) * 100) : 0) + "% de finalizados";
+        el("kpiAvg").textContent = (pctCount > 0 ? Math.round(pctSum / pctCount) : 0) + "%";
+
+        if (activePanelSubTab === "live") {
+          renderStudentsList();
+        } else {
+          renderTeamAnalytics();
+        }
+      }
+
+      function renderStudentsList() {
+        var list = getFilteredSessions();
+        el("panelCountLabel").textContent = "Mostrando " + list.length + " de " + allSessions.length + " registros";
+        var wrap = el("studentsList");
+
+        if (!list.length) {
+          wrap.innerHTML =
+            '<div class="empty-state">' +
+              '<strong>Sin registros todavía</strong><br>' +
+              'Cuando alguien inicie la prueba, aparecerá aquí al instante pregunta por pregunta.' +
+            '</div>';
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+          var s = list[i];
+          var isLive = s.status === "en_curso";
+          var totalQ = s.totalQuestions || 124;
+          var ansQ = s.answeredCount || 0;
+          var okQ = s.correctCount || 0;
+          var pct = s.pct || 0;
+          var progPct = totalQ > 0 ? Math.min(100, Math.round((ansQ / totalQ) * 100)) : 0;
+          var pctColor = ansQ === 0 ? "#a4adbc" : (pct >= 90 ? "#16c784" : (pct >= 70 ? "#f5b700" : "#ff4d4f"));
+          var topicText = s.category === "ALL" ? "Prueba completa" : (s.category === "VF_ONLY" ? "Solo V o F" : s.category);
+          var isOpen = !!expandedDetails[s.id];
+
+          var statusPill = isLive
+            ? '<span class="pill green"><span class="live-dot"></span> En vivo</span>'
+            : (pct >= 90 ? '<span class="pill green">🏆 Aprobado</span>' : '<span class="pill red">📌 Bajo 90%</span>');
+
+          // Tira visual tipo Socrative (bloques verde/rojo por respuesta)
+          var marksStr = String(s.marks || "");
+          var stripHtml = "";
+          if (marksStr.length > 0) {
+            var startIdx = marksStr.length > 50 ? marksStr.length - 50 : 0;
+            stripHtml += '<div class="socrative-strip" title="Últimas respuestas (verde=correcta, rojo=error)">';
+            if (startIdx > 0) {
+              stripHtml += '<span style="font-size:0.72rem; color:var(--muted); margin-right:4px;">+' + startIdx + '</span>';
+            }
+            for (var m = startIdx; m < marksStr.length; m++) {
+              stripHtml += '<span class="sq ' + (marksStr.charAt(m) === "1" ? "ok" : "bad") + '"></span>';
+            }
+            stripHtml += '</div>';
+          }
+
+          var drawerHtml = "";
+          if (isOpen) {
+            drawerHtml += '<div class="detail-drawer">';
+            var cats = Array.isArray(s.categories) ? s.categories : [];
+            if (cats.length) {
+              drawerHtml += '<div style="font-weight:800; font-size:0.86rem; margin-bottom:8px;">Rendimiento por área</div>';
+              for (var c = 0; c < cats.length; c++) {
+                var cs = cats[c];
+                var col = cs.pct >= 90 ? "#16c784" : (cs.pct >= 70 ? "#f5b700" : "#ff4d4f");
+                drawerHtml +=
+                  '<div class="cat-row">' +
+                    '<div class="cat-row-top">' +
+                      '<span>' + escapeHtml(cs.name) + '</span>' +
+                      '<strong style="color:' + col + ';">' + cs.ok + '/' + cs.total + ' (' + cs.pct + '%)</strong>' +
+                    '</div>' +
+                    '<div class="mini-bar"><div class="mini-fill" style="width:' + cs.pct + '%; background:' + col + ';"></div></div>' +
+                  '</div>';
+              }
+            }
+            var wrongs = Array.isArray(s.wrongItems) ? s.wrongItems : [];
+            drawerHtml += '<div style="font-weight:800; font-size:0.86rem; margin:12px 0 8px;">Preguntas falladas (' + wrongs.length + ')</div>';
+            if (!wrongs.length) {
+              drawerHtml += '<div style="font-size:0.84rem; color:#7ee8be;">Sin errores registrados hasta este momento.</div>';
+            } else {
+              for (var w = 0; w < wrongs.length; w++) {
+                var wi = wrongs[w];
+                drawerHtml +=
+                  '<div class="wrong-mini">' +
+                    '<div style="font-size:0.75rem; color:var(--gold); font-weight:700; margin-bottom:3px;">' + escapeHtml(wi.cat) + '</div>' +
+                    '<div style="font-weight:700; margin-bottom:4px;">' + (w + 1) + '. ' + escapeHtml(wi.q) + '</div>' +
+                    '<div style="color:#ff9b9d;">✗ Respondió: ' + escapeHtml(wi.picked) + '</div>' +
+                    '<div style="color:#7ee8be;">✓ Correcta: ' + escapeHtml(wi.right) + '</div>' +
+                  '</div>';
+              }
+            }
+            drawerHtml += '</div>';
+          }
+
+          html +=
+            '<div class="student-card ' + (isLive ? "is-live" : "") + '">' +
+              '<div class="student-top">' +
+                '<div class="student-name">' +
+                  '<span>' + escapeHtml(s.name || "Sin nombre") + '</span>' +
+                  statusPill +
+                  '<span class="pill ' + (s.mode === "practice" ? "blue" : "gold") + '">' + (s.mode === "practice" ? "Práctica" : "Examen") + '</span>' +
+                '</div>' +
+                '<div class="student-score-box">' +
+                  '<div class="student-pct" style="color:' + pctColor + ';">' + (ansQ > 0 ? (pct + "%") : "—") + '</div>' +
+                  '<div style="font-size:0.76rem; color:var(--muted);">' + okQ + '/' + ansQ + ' aciertos</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="student-meta">' +
+                '<span>📚 ' + escapeHtml(topicText) + '</span>' +
+                '<span>📝 Progreso: <strong>' + ansQ + '/' + totalQ + '</strong> (' + progPct + '%)</span>' +
+                '<span>⏱ ' + formatTime(s.elapsedMs) + '</span>' +
+                '<span>🕒 ' + formatDateTime(s.updatedAt || s.startedAt) + '</span>' +
+              '</div>' +
+              '<div class="progress-track" style="height:6px;">' +
+                '<div class="progress-fill" style="width:' + progPct + '%; background:' + (isLive ? "#16c784" : pctColor) + ';"></div>' +
+              '</div>' +
+              stripHtml +
+              '<div class="student-footer">' +
+                '<button type="button" class="btn btn-secondary btn-sm" data-toggle-id="' + escapeHtml(s.id) + '">' +
+                  (isOpen ? "▲ Ocultar detalle" : "▼ Ver áreas y errores") +
+                '</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" data-delete-id="' + escapeHtml(s.id) + '">Eliminar</button>' +
+              '</div>' +
+              drawerHtml +
+            '</div>';
+        }
+
+        wrap.innerHTML = html;
+
+        // Bind botones de detalle y borrar
+        var toggleBtns = wrap.querySelectorAll("[data-toggle-id]");
+        for (var t = 0; t < toggleBtns.length; t++) {
+          toggleBtns[t].addEventListener("click", function () {
+            var sid = this.getAttribute("data-toggle-id");
+            expandedDetails[sid] = !expandedDetails[sid];
+            renderStudentsList();
+          });
+        }
+
+        var delBtns = wrap.querySelectorAll("[data-delete-id]");
+        for (var d = 0; d < delBtns.length; d++) {
+          delBtns[d].addEventListener("click", function () {
+            var sid = this.getAttribute("data-delete-id");
+            if (!db) return;
+            if (window.confirm("¿Eliminar este registro del panel?")) {
+              db.ref(DB_ROOT + "/" + sid).remove().then(function () {
+                showToast("Registro eliminado");
+              });
+            }
+          });
+        }
+      }
+
+      function renderTeamAnalytics() {
+        var catAgg = {};
+        var missedAgg = {};
+
+        for (var i = 0; i < allSessions.length; i++) {
+          var s = allSessions[i];
+          var cats = Array.isArray(s.categories) ? s.categories : [];
+          for (var c = 0; c < cats.length; c++) {
+            var cs = cats[c];
+            if (!catAgg[cs.name]) catAgg[cs.name] = { name: cs.name, ok: 0, total: 0 };
+            catAgg[cs.name].ok += (cs.ok || 0);
+            catAgg[cs.name].total += (cs.total || 0);
+          }
+
+          var wrongs = Array.isArray(s.wrongItems) ? s.wrongItems : [];
+          for (var w = 0; w < wrongs.length; w++) {
+            var wi = wrongs[w];
+            var key = wi.id || wi.q;
+            if (!missedAgg[key]) {
+              missedAgg[key] = { id: wi.id, cat: wi.cat, q: wi.q, right: wi.right, count: 0 };
+            }
+            missedAgg[key].count++;
+          }
+        }
+
+        var catArr = Object.keys(catAgg).map(function (k) {
+          var item = catAgg[k];
+          item.pct = item.total > 0 ? Math.round((item.ok / item.total) * 100) : 0;
+          return item;
+        });
+        catArr.sort(function (a, b) { return a.pct - b.pct; });
+
+        var catWrap = el("teamCategoryStats");
+        if (!catArr.length) {
+          catWrap.innerHTML = '<div class="empty-state">Aún no hay respuestas suficientes para analizar áreas.</div>';
+        } else {
+          var ch = "";
+          for (var j = 0; j < catArr.length; j++) {
+            var st = catArr[j];
+            var col = st.pct >= 90 ? "#16c784" : (st.pct >= 70 ? "#f5b700" : "#ff4d4f");
+            ch +=
+              '<div class="cat-row">' +
+                '<div class="cat-row-top">' +
+                  '<strong>' + escapeHtml(st.name) + '</strong>' +
+                  '<span style="color:' + col + '; font-weight:800;">' + st.pct + '% (' + st.ok + '/' + st.total + ')</span>' +
+                '</div>' +
+                '<div class="mini-bar"><div class="mini-fill" style="width:' + st.pct + '%; background:' + col + ';"></div></div>' +
+              '</div>';
+          }
+          catWrap.innerHTML = ch;
+        }
+
+        var missedArr = Object.keys(missedAgg).map(function (k) { return missedAgg[k]; });
+        missedArr.sort(function (a, b) { return b.count - a.count; });
+        missedArr = missedArr.slice(0, 12);
+
+        var missedWrap = el("topMissedQuestions");
+        if (!missedArr.length) {
+          missedWrap.innerHTML = '<div class="empty-state">Todavía no hay errores registrados en el equipo.</div>';
+        } else {
+          var mh = "";
+          for (var m = 0; m < missedArr.length; m++) {
+            var mi = missedArr[m];
+            var refQ = BANK_BY_ID[mi.id];
+            mh +=
+              '<div class="review-item r-wrong">' +
+                '<div style="display:flex; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">' +
+                  '<span class="pill gold">' + escapeHtml(mi.cat) + '</span>' +
+                  '<span class="pill red">' + mi.count + (mi.count === 1 ? " error" : " errores") + '</span>' +
+                '</div>' +
+                '<div class="review-q">' + (m + 1) + '. ' + escapeHtml(mi.q) + '</div>' +
+                '<div class="review-ans" style="color:#7ee8be;"><strong>Respuesta correcta:</strong> ' + escapeHtml(mi.right) + '</div>' +
+                (refQ ? '<div class="review-exp">💡 ' + escapeHtml(refQ.explanation) + '</div>' : '') +
+              '</div>';
+          }
+          missedWrap.innerHTML = mh;
+        }
+      }
+
+      function exportPanelCsv() {
+        var list = getFilteredSessions();
+        if (!list.length) {
+          showToast("No hay registros para exportar");
+          return;
+        }
+        function csvCell(v) {
+          return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+        }
+        var rows = [["Fecha", "Nombre", "Estado", "Modalidad", "Tema", "Respondidas", "Total", "Aciertos", "Errores", "Porcentaje", "Tiempo"]];
+        for (var i = 0; i < list.length; i++) {
+          var s = list[i];
+          rows.push([
+            formatDateTime(s.updatedAt || s.startedAt),
+            s.name || "Sin nombre",
+            s.status === "finalizado" ? "Finalizado" : "En curso",
+            s.mode === "practice" ? "Práctica" : "Examen",
+            s.category === "ALL" ? "Prueba completa" : s.category,
+            s.answeredCount || 0,
+            s.totalQuestions || 124,
+            s.correctCount || 0,
+            s.wrongCount || 0,
+            (s.pct || 0) + "%",
+            formatTime(s.elapsedMs)
+          ]);
+        }
+        var csv = "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\n");
+        var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "resultados_entrenador_carls_jr.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("CSV descargado");
+      }
+
+      function clearRoom() {
+        if (!db) return;
+        if (!allSessions.length) {
+          showToast("La sala ya está vacía");
+          return;
+        }
+        if (!window.confirm("¿Seguro que quieres borrar TODOS los resultados (" + allSessions.length + " registros) de la sala?")) return;
+        if (!window.confirm("Confirmación final: esta acción no se puede deshacer. ¿Vaciar la sala ahora?")) return;
+        db.ref(DB_ROOT).remove().then(function () {
+          expandedDetails = {};
+          showToast("Sala limpiada correctamente");
+        }).catch(function (err) {
+          showToast("Error al limpiar: " + (err && err.message ? err.message : err));
+        });
+      }
+
+      function setPanelSubTab(tab) {
+        activePanelSubTab = tab;
+        el("panelTabLive").classList.toggle("active", tab === "live");
+        el("panelTabAnalytics").classList.toggle("active", tab === "analytics");
+        el("panelLiveView").classList.toggle("hidden", tab !== "live");
+        el("panelAnalyticsView").classList.toggle("hidden", tab !== "analytics");
+        renderPanel();
+      }
+
+      function bindEvents() {
+        if (el("modeExam")) el("modeExam").addEventListener("click", function () { selectMode("exam"); });
+        if (el("modePractice")) el("modePractice").addEventListener("click", function () { selectMode("practice"); });
+        if (el("categoryFilter")) el("categoryFilter").addEventListener("change", syncTopicUI);
+        if (el("startBtn")) el("startBtn").addEventListener("click", startQuiz);
+        if (el("resumeBtn")) el("resumeBtn").addEventListener("click", resumeQuiz);
+        if (el("clearSavedBtn")) el("clearSavedBtn").addEventListener("click", clearSaved);
+        if (el("exitMenuBtn")) el("exitMenuBtn").addEventListener("click", exitToMenu);
+        if (el("confirmBtn")) el("confirmBtn").addEventListener("click", confirmAnswer);
+        if (el("nextBtn")) el("nextBtn").addEventListener("click", nextQuestion);
+        if (el("copyWaBtn")) el("copyWaBtn").addEventListener("click", copyWhatsApp);
+        if (el("retryWrongBtn")) el("retryWrongBtn").addEventListener("click", retryWrongOnly);
+        if (el("restartMenuBtn")) el("restartMenuBtn").addEventListener("click", restartToMenu);
+        if (el("tabWrong")) el("tabWrong").addEventListener("click", function () { renderReview("wrong"); });
+        if (el("tabAll")) el("tabAll").addEventListener("click", function () { renderReview("all"); });
+
+        // Panel en vivo
+        if (el("openPanelBtn")) el("openPanelBtn").addEventListener("click", openPanel);
+        if (el("backFromPanelBtn")) el("backFromPanelBtn").addEventListener("click", closePanel);
+        if (el("unlockPinBtn")) el("unlockPinBtn").addEventListener("click", tryUnlockPin);
+        if (el("pinInput")) {
+          el("pinInput").addEventListener("keydown", function (e) {
+            if (e.key === "Enter") tryUnlockPin();
+          });
+        }
+        if (el("copyPanelLinkBtn")) {
+          el("copyPanelLinkBtn").addEventListener("click", function () {
+            var base = window.location.href.split("#")[0];
+            copyTextToClipboard(base + "#panel", "¡Link directo al panel copiado!", false);
+          });
+        }
+        if (el("panelSearch")) el("panelSearch").addEventListener("input", renderStudentsList);
+        if (el("panelModeFilter")) el("panelModeFilter").addEventListener("change", renderStudentsList);
+        if (el("panelSort")) el("panelSort").addEventListener("change", renderStudentsList);
+        if (el("exportCsvBtn")) el("exportCsvBtn").addEventListener("click", exportPanelCsv);
+        if (el("clearRoomBtn")) el("clearRoomBtn").addEventListener("click", clearRoom);
+        if (el("panelTabLive")) el("panelTabLive").addEventListener("click", function () { setPanelSubTab("live"); });
+        if (el("panelTabAnalytics")) el("panelTabAnalytics").addEventListener("click", function () { setPanelSubTab("analytics"); });
+
+        var statusChips = document.querySelectorAll("#panelStatusChips .chip");
+        for (var s = 0; s < statusChips.length; s++) {
+          (function (chip) {
+            chip.addEventListener("click", function () {
+              activePanelStatus = chip.getAttribute("data-status");
+              for (var j = 0; j < statusChips.length; j++) {
+                statusChips[j].classList.toggle("active-chip", statusChips[j] === chip);
+              }
+              renderStudentsList();
+            });
+          })(statusChips[s]);
+        }
+
+        var topicChips = document.querySelectorAll("#topicChips .chip");
+        for (var i = 0; i < topicChips.length; i++) {
+          (function (chip) {
+            chip.addEventListener("click", function () {
+              quickPick(chip.getAttribute("data-cat"));
+            });
+          })(topicChips[i]);
+        }
+
+        if (el("playerName")) {
+          el("playerName").addEventListener("input", function () {
+            this.classList.remove("input-error");
+          });
+        }
+      }
+
+      bindEvents();
+      initFirebase();
+      checkSaved();
+      selectMode("exam");
+
+      if (window.location.hash === "#panel") {
+        openPanel();
+      }
+    })();
+  </script>
+</body>
+</html>
